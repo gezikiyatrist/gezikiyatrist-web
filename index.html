@@ -269,7 +269,7 @@
                 <!-- Ücretsiz Üye Ol (yakında) Butonu -->
                 <button type="button" id="authHeaderBtn" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-bosphorus text-white text-xs sm:text-sm font-semibold hover:bg-bosphorus/90 transition-all shadow-sm">
                     <span class="text-gold">✦</span>
-                    <span id="authHeaderText">Üye Ol <span class="text-[11px] font-medium text-gold/90">(yakında)</span></span>
+                    <span id="authHeaderText">Ücretsiz Üye Ol <span class="text-[11px] font-medium text-gold/90">(yakında)</span></span>
                 </button>
             </div>
         </div>
@@ -281,12 +281,6 @@
 
             <!-- SEÇİME GÖRE DİNAMİK KURŞUN KALEM ESKİZ ARKA FONU -->
             <div id="dynamicPencilBgLayer" aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-1 flex justify-end">
-                    <span id="pencilSceneWatermark" class="inline-flex items-center gap-1.5 text-[11px] font-serif italic text-bosphorus/45 bg-cream/80 px-3 py-1 rounded-full border border-stone/70">
-                        ✏️ Boğaz’ın İncisi • Üsküdar & Beykoz Panoraması
-                    </span>
-                </div>
-
                 <svg id="dynamicPencilBgSvg" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full opacity-[0.17]">
                     <defs>
                         <!-- Organik Kurşun Kalem Grafit Dokusu -->
@@ -2173,11 +2167,10 @@
         }
 
         // =========================================================================
-        // 9. SEÇİME GÖRE DİNAMİK KURŞUN KALEM ESKİZ MOTORU
+        // 9. SEÇİME GÖRE DİNAMİK KURŞUN KALEM ARKA FON ÇİZİM MOTORU
         // =========================================================================
         const pencilSketchTemplates = {
             panorama: {
-                label: 'Boğaz’ın İncisi • Üsküdar & Beykoz Panoraması',
                 svg: `
                     <path class="pencil-stroke" style="--pencil-len:1600" d="M30 290 Q 340 245 720 278 T 1410 260" stroke-width="1.8" />
                     <path class="pencil-stroke" style="--pencil-len:1600" d="M30 330 Q 420 318 760 330 T 1410 326" stroke-width="2.2" />
@@ -2215,7 +2208,6 @@
                 `
             },
             uskudar: {
-                label: 'Üsküdar Yakası • Kız Kulesi, Mimar Sinan & Çamlıca Eskizi',
                 svg: `
                     <path class="pencil-stroke" style="--pencil-len:1500" d="M40 315 Q 380 265 740 298 T 1400 285" stroke-width="2" />
                     <g transform="translate(120, 115)">
@@ -2252,7 +2244,6 @@
                 `
             },
             beykoz: {
-                label: 'Beykoz Yakası • Hidiv Kasrı, Küçüksu, Anadolu Hisarı & Yoros Eskizi',
                 svg: `
                     <path class="pencil-stroke" style="--pencil-len:1500" d="M40 315 Q 420 265 820 295 T 1400 265" stroke-width="2" />
                     <g transform="translate(120, 125)">
@@ -2285,7 +2276,6 @@
                 `
             },
             palace: {
-                label: 'Kategori Eskizi • Saraylar, Sultan Kasırları & Tarihi Kaleler',
                 svg: `
                     <g transform="translate(140, 110)">
                         <rect class="pencil-stroke" style="--pencil-len:780" x="20" y="95" width="380" height="125" stroke-width="2.3" />
@@ -2307,7 +2297,6 @@
                 `
             },
             hamam: {
-                label: 'Kategori Eskizi • Tarihi Osmanlı Hamamları & Işık Gözlü Kubbeler',
                 svg: `
                     <g transform="translate(180, 105)">
                         <rect class="pencil-stroke" style="--pencil-len:860" x="30" y="145" width="460" height="110" stroke-width="2.3" />
@@ -2331,7 +2320,6 @@
                 `
             },
             mosque: {
-                label: 'Kategori Eskizi • Mimar Sinan Külliyeleri, Camiler & Türbeler',
                 svg: `
                     <g transform="translate(210, 75)">
                         <path class="pencil-stroke" style="--pencil-len:720" d="M90 250 V 155 H 390 V 250" stroke-width="2.3" />
@@ -2355,7 +2343,6 @@
                 `
             },
             cafe: {
-                label: 'Kategori Eskizi • Boğaz Kıyısı Kafe & Restoranlar, Çınaraltı & Nevmekân',
                 svg: `
                     <g transform="translate(150, 90)">
                         <path class="pencil-stroke" style="--pencil-len:620" d="M135 245 Q 145 170 130 120 M165 245 Q 158 175 178 115" stroke-width="2.6" />
@@ -2377,7 +2364,6 @@
                 `
             },
             museum: {
-                label: 'Kategori Eskizi • Müzeler, Çeşm-i Bülbül Cam Sanatı & Kültür Mirası',
                 svg: `
                     <g transform="translate(220, 95)">
                         <path class="pencil-stroke" style="--pencil-len:560" d="M95 30 H 135 L 128 75 Q 175 115 162 175 Q 150 220 115 225 Q 80 220 68 175 Q 55 115 102 75 Z" stroke-width="2.4" />
@@ -2394,7 +2380,6 @@
                 `
             },
             nature: {
-                label: 'Kategori Eskizi • Boğaz Koruları, Tabiat Parkları & Seyir Terasları',
                 svg: `
                     <g transform="translate(150, 95)">
                         <line x1="95" y1="95" x2="95" y2="225" stroke-width="2.6" />
@@ -2443,24 +2428,11 @@
 
         function updateDynamicPencilBackground(overrideLandmarkTitle = '') {
             const sceneGroup = document.getElementById('dynamicPencilSceneGroup');
-            const watermarkEl = document.getElementById('pencilSceneWatermark');
             const nibEl = document.getElementById('animatedPencilNib');
             if (!sceneGroup) return;
 
             const key = resolvePencilTemplateKey(overrideLandmarkTitle);
             const template = pencilSketchTemplates[key] || pencilSketchTemplates.panorama;
-
-            const activeFilterParts = [];
-            if (selectedDistrict !== 'Tümü') activeFilterParts.push(selectedDistrict);
-            if (selectedCategory !== 'Tümü') activeFilterParts.push(selectedCategory);
-            if (activeTags.length > 0) activeFilterParts.push(activeTags.join(', '));
-            const searchVal = (document.getElementById('searchInput')?.value || '').trim();
-            if (searchVal) activeFilterParts.push(`"${searchVal}"`);
-
-            const suffix = activeFilterParts.length > 0 ? ` (${activeFilterParts.join(' • ')})` : '';
-            if (watermarkEl) {
-                watermarkEl.textContent = `✏️ Kurşun Kalem Eskiz: ${template.label}${suffix}`;
-            }
 
             sceneGroup.innerHTML = template.svg;
 
