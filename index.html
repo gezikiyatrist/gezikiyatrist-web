@@ -218,6 +218,13 @@
             background: #C9A24D;
             border-radius: 999px;
         }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-gold/30 selection:text-bosphorus">
@@ -660,44 +667,97 @@
                             </button>
                         </div>
 
-                        <!-- Yoğun Semtler Alt Şeridi -->
-                        <div class="p-3 rounded-2xl bg-cream/80 border border-stone/80 space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold text-bosphorus/65">Yoğun Semtler:</span>
-                                <span class="text-[11px] text-bosphorus/50">Semte göre doğrudan filtreleyin</span>
+                        <!-- Yoğun Semtler Dropdown & Kaydırmalı / Çevirmeli Seçici -->
+                        <div class="p-3.5 rounded-2xl bg-cream/85 border border-stone/80 space-y-2.5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label for="neighborhoodSelect" class="text-[11px] font-bold text-bosphorus/75 shrink-0">
+                                        Yoğun Semt Seç:
+                                    </label>
+                                    <div class="relative min-w-[230px] sm:min-w-[270px]">
+                                        <select id="neighborhoodSelect" onchange="setNeighborhood(this.value)" aria-label="Yoğun Semt Seçiniz" class="w-full appearance-none pl-3.5 pr-9 py-2 rounded-xl bg-white border border-stone hover:border-gold text-xs font-bold text-bosphorus focus:outline-none focus:ring-2 focus:ring-gold/50 cursor-pointer shadow-sm transition-all">
+                                            <option value="Tümü">Tüm Semtler (62 Durak)</option>
+                                        </select>
+                                        <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-bosphorus/60 text-[11px]">▼</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between sm:justify-end gap-1.5">
+                                    <span class="text-[11px] text-bosphorus/55 mr-1">veya kaydırarak / çevirerek seçin:</span>
+                                    <button type="button" onclick="scrollNeighborhoodCarousel(-1)" aria-label="Semtleri sola kaydır" class="w-7 h-7 rounded-full bg-white border border-stone hover:border-gold text-bosphorus text-xs font-bold flex items-center justify-center shadow-sm transition-all">
+                                        ◀
+                                    </button>
+                                    <button type="button" onclick="scrollNeighborhoodCarousel(1)" aria-label="Semtleri sağa kaydır" class="w-7 h-7 rounded-full bg-white border border-stone hover:border-gold text-bosphorus text-xs font-bold flex items-center justify-center shadow-sm transition-all">
+                                        ▶
+                                    </button>
+                                </div>
                             </div>
-                            <div id="neighborhoodFiltersContainer" class="flex flex-wrap items-center gap-1.5"></div>
+
+                            <!-- Yatay Çevirerek / Kaydırarak Seçim Şeridi -->
+                            <div id="neighborhoodFiltersContainer" onwheel="handleNeighborhoodWheel(event)" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth snap-x py-0.5"></div>
                         </div>
                     </div>
 
                     <!-- 2. BÖLÜM: MEKAN KATEGORİLERİ -->
                     <div class="space-y-2.5 pt-3 border-t border-stone/70">
-                        <span class="text-xs font-bold uppercase tracking-wider text-bosphorus/70 flex items-center gap-1.5">
-                            <span>🏛️</span>
-                            <span>Mekan Kategorileri</span>
-                        </span>
-                        <div id="categoryFiltersContainer" class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" onclick="setCategory('Tümü')" data-category="Tümü" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-gold text-bosphorus">
-                                Tüm Kategoriler (62)
-                            </button>
-                            <button type="button" onclick="setCategory('Saray, Kasır & Kale')" data-category="Saray, Kasır & Kale" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60">
-                                🏰 Saray, Kasır & Kale
-                            </button>
-                            <button type="button" onclick="setCategory('Tarihi Hamam')" data-category="Tarihi Hamam" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60">
-                                ♨️ Tarihi Hamam
-                            </button>
-                            <button type="button" onclick="setCategory('Cami & Türbe')" data-category="Cami & Türbe" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60">
-                                🕌 Cami & Türbe
-                            </button>
-                            <button type="button" onclick="setCategory('Kafe & Restoran')" data-category="Kafe & Restoran" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60">
-                                ☕ Kafe & Restoran
-                            </button>
-                            <button type="button" onclick="setCategory('Müze & Kültür')" data-category="Müze & Kültür" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60">
-                                🏛️ Müze & Kültür
-                            </button>
-                            <button type="button" onclick="setCategory('Park, Koru & Doğa')" data-category="Park, Koru & Doğa" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60">
-                                🌲 Park, Koru & Doğa
-                            </button>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-bosphorus/70 flex items-center gap-1.5">
+                                <span>🏛️</span>
+                                <span>Mekan Kategorileri</span>
+                            </span>
+                            <span id="activeCategoryBadge" class="text-[11px] font-semibold text-iznik">Tüm Kategoriler (62 Durak)</span>
+                        </div>
+
+                        <!-- Mekan Kategorileri Dropdown & Kaydırmalı / Çevirmeli Seçici -->
+                        <div class="p-3.5 rounded-2xl bg-cream/85 border border-stone/80 space-y-2.5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label for="categorySelect" class="text-[11px] font-bold text-bosphorus/75 shrink-0">
+                                        Kategori Seç:
+                                    </label>
+                                    <div class="relative min-w-[230px] sm:min-w-[270px]">
+                                        <select id="categorySelect" onchange="setCategory(this.value)" aria-label="Mekan Kategorisi Seçiniz" class="w-full appearance-none pl-3.5 pr-9 py-2 rounded-xl bg-white border border-stone hover:border-gold text-xs font-bold text-bosphorus focus:outline-none focus:ring-2 focus:ring-gold/50 cursor-pointer shadow-sm transition-all">
+                                            <option value="Tümü">Tüm Kategoriler (62 Durak)</option>
+                                        </select>
+                                        <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-bosphorus/60 text-[11px]">▼</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between sm:justify-end gap-1.5">
+                                    <span class="text-[11px] text-bosphorus/55 mr-1">veya kaydırarak / çevirerek seçin:</span>
+                                    <button type="button" onclick="scrollCategoryCarousel(-1)" aria-label="Kategorileri sola kaydır" class="w-7 h-7 rounded-full bg-white border border-stone hover:border-gold text-bosphorus text-xs font-bold flex items-center justify-center shadow-sm transition-all">
+                                        ◀
+                                    </button>
+                                    <button type="button" onclick="scrollCategoryCarousel(1)" aria-label="Kategorileri sağa kaydır" class="w-7 h-7 rounded-full bg-white border border-stone hover:border-gold text-bosphorus text-xs font-bold flex items-center justify-center shadow-sm transition-all">
+                                        ▶
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Yatay Çevirerek / Kaydırarak Seçim Şeridi -->
+                            <div id="categoryFiltersContainer" onwheel="handleCategoryWheel(event)" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth snap-x py-0.5">
+                                <button type="button" onclick="setCategory('Tümü')" data-category="Tümü" class="category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gold text-bosphorus shadow-sm">
+                                    Tüm Kategoriler (62)
+                                </button>
+                                <button type="button" onclick="setCategory('Saray, Kasır & Kale')" data-category="Saray, Kasır & Kale" class="category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white border border-stone text-bosphorus hover:border-gold">
+                                    🏰 Saray, Kasır & Kale
+                                </button>
+                                <button type="button" onclick="setCategory('Tarihi Hamam')" data-category="Tarihi Hamam" class="category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white border border-stone text-bosphorus hover:border-gold">
+                                    ♨️ Tarihi Hamam
+                                </button>
+                                <button type="button" onclick="setCategory('Cami & Türbe')" data-category="Cami & Türbe" class="category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white border border-stone text-bosphorus hover:border-gold">
+                                    🕌 Cami & Türbe
+                                </button>
+                                <button type="button" onclick="setCategory('Kafe & Restoran')" data-category="Kafe & Restoran" class="category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white border border-stone text-bosphorus hover:border-gold">
+                                    ☕ Kafe & Restoran
+                                </button>
+                                <button type="button" onclick="setCategory('Müze & Kültür')" data-category="Müze & Kültür" class="category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white border border-stone text-bosphorus hover:border-gold">
+                                    🏛️ Müze & Kültür
+                                </button>
+                                <button type="button" onclick="setCategory('Park, Koru & Doğa')" data-category="Park, Koru & Doğa" class="category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white border border-stone text-bosphorus hover:border-gold">
+                                    🌲 Park, Koru & Doğa
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -933,11 +993,6 @@
                     </ul>
                 </div>
 
-                <!-- Sütun 3: Yasal & Üyelik -->
-                <div class="md:col-span-3 space-y-3">
-                    <h4 class="font-editorial text-base font-bold text-gold">Bilgilendirme</h4>
-                    <ul class="space-y-2 text-xs sm:text-sm text-cream/75">
-                        <li>
                 <!-- Sütun 3: Yasal & Rehber -->
                 <div class="md:col-span-3 space-y-3">
                     <h4 class="font-editorial text-base font-bold text-gold">Bilgilendirme</h4>
@@ -1191,7 +1246,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Salacak Açıkları',
                 category: 'Saray, Kasır & Kale',
-                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Maiden's_Tower_in_Istanbul.jpg?width=900",
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Maiden's_Tower_in_Istanbul.jpg?width=800",
                 desc: 'Antik çağlardan Osmanlı’ya deniz feneri, gümrük istasyonu ve savunma kulesi olarak hizmet veren, İstanbul Boğazı’nın en ikonik adacık yapısı.',
                 tip: 'Salacak sahilinden kalkan teknelerle geçip gün batımından 45 dakika önce seyir balkonuna çıkın.',
                 tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan']
@@ -1202,7 +1257,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Üsküdar İskele Meydanı',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mihrimah_Sultan_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mihrimah_Sultan_Mosque_(%C3%9Csk%C3%BCdar)_(30).jpg?width=800',
                 desc: 'Kanuni Sultan Süleyman’ın kızı Mihrimah Sultan adına Mimar Sinan tarafından 1548 yılında inşa edilen, yüksek son cemaat yeriyle ünlü külliye.',
                 tip: 'Avludaki şadırvan ve taş işçiliğini inceledikten sonra üst terastan Boğaz’a bakın.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1213,7 +1268,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Salacak Sahili',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C5%9Eemsi_Pasha_Mosque_2022.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C5%9Eemsi_Pasha_Mosque,_%C3%9Csk%C3%BCdar-2.jpg?width=800',
                 desc: 'Mimar Sinan’ın 1580 yılında rüzgar akımlarını hesaplayarak üzerine kuşların konmayacağı şekilde deniz kıyısına kondurduğu minyatür külliye.',
                 tip: 'Dalga seslerinin avluya vurduğu ikindi vaktinde kıyı duvarında kısa bir mola verin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1224,7 +1279,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Çamlıca Tepesi',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%BCy%C3%BCk_%C3%87aml%C4%B1ca_Camii.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%BCy%C3%BCk_%C3%87aml%C4%B1ca_Camii.jpg?width=800',
                 desc: '6 minaresi ve 72 metre yüksekliğindeki ana kubbesiyle İstanbul’un tüm tepelerinden görülen, bünyesinde İslam Medeniyetleri Müzesi barındıran anıtsal yapı.',
                 tip: 'Cami avlusundaki panoramik seyir terasından iki kıtayı aynı karede fotoğraflayın.',
                 tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş']
@@ -1235,7 +1290,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Küçük Çamlıca',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87aml%C4%B1ca_Tower.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87aml%C4%B1ca_Tower.jpg?width=800',
                 desc: '369 metre yüksekliğiyle Avrupa’nın en yüksek yapılarından biri olan, lale formundan esinlenen modern mimarisi ve 360 derece seyir katlarıyla öne çıkan kule.',
                 tip: 'Açık havalarda Adalar’dan Yavuz Sultan Selim Köprüsü’ne kadar kesintisiz görüş sunar.',
                 tags: ['Boğaz Manzaralı', 'Gün Batımı']
@@ -1246,7 +1301,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Beylerbeyi Sahili',
                 category: 'Saray, Kasır & Kale',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi_Palace.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C4%B0stanbul_-_Beylerbeyi_Saray%C4%B1_0911.jpg?width=800',
                 desc: 'Sultan Abdülaziz tarafından Sarkis Balyan’a yaptırılan, doğu ve batı üsluplarını deniz kıyısında buluşturan yazlık Osmanlı imparatorluk sarayı.',
                 tip: 'Set bahçelerindeki manolya ağaçları ve deniz köşklerini mutlaka gezin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1257,7 +1312,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Validebağ / Altunizade',
                 category: 'Saray, Kasır & Kale',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adile_Sultan_Pavilion.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/AdileSultanKasri.jpg?width=800',
                 desc: 'Sultan Abdülaziz tarafından kız kardeşi Adile Sultan için yaptırılan, Hababam Sınıfı filmlerine de ev sahipliği yapmış tarihi kasır.',
                 tip: 'Kasrın içindeki Hababam Sınıfı Müzesi odasını ve Validebağ Korusu girişini birlikte planlayın.',
                 tags: ['Tarihi Mekan']
@@ -1268,7 +1323,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Kuzguncuk',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kuzguncuk.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C4%B0STANBUL_KUZGUNCUK.jpg?width=800',
                 desc: '700 yıllık kent bostanı, yan yana duran cami, kilise ve sinagogları ile cumbalı ahşap konaklarıyla Boğaz’ın en özgün kültür mahallesi.',
                 tip: 'İcadiye Caddesi’nde yürüyüp bostan içindeki ahşap yürüyüş yollarında soluklanın.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1279,7 +1334,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Çengelköy Sahili',
                 category: 'Kafe & Restoran',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87engelk%C3%B6y_Bosphorus.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87engelk%C3%B6y.JPG?width=800',
                 desc: 'Asırlık çınar ağacının gölgesinde Boğaz’ın hemen sıfırında yer alan, dışarıdan alınan börekle çay içme geleneğini yaşatan efsanevi çay bahçesi.',
                 tip: 'Sabah erken saatlerde Çengelköy börekçisinden taze börek alıp deniz kenarı masalara oturun.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1290,7 +1345,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Kuleli / Çengelköy',
                 category: 'Saray, Kasır & Kale',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kuleli_Military_High_School.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kuleli_Askeri_Lisesi.jpg?width=800',
                 desc: '1843 yılında Sultan Abdülmecid döneminde inşa edilen, ikiz kuleleri ve neo-klasik cephesiyle Boğaz siluetinin en görkemli kıyı yapılarından biri.',
                 tip: 'Çengelköy’den Vaniköy’e uzanan sahil yürüyüşünde en etkileyici fotoğraf noktasını sunar.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1301,7 +1356,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Paşalimanı / Kuzguncuk',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fethi_Pa%C5%9Fa_Korusu.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fethipa%C5%9Fa_Korusu.jpg?width=800',
                 desc: 'Kuzguncuk ile Paşalimanı sırtları arasında uzanan, asırlık ağaçları ve 15 Temmuz Şehitler Köprüsü’ne bakan teraslarıyla ünlü Boğaz korusu.',
                 tip: 'Koru içindeki tarihi köşk terasında Boğaz’a karşı sabah kahvesi molası verin.',
                 tags: ['Boğaz Manzaralı', 'Ücretsiz Giriş']
@@ -1312,7 +1367,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Nakkaştepe / Kuzguncuk',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bosphorus_Bridge_from_Nakka%C5%9Ftepe.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fethipasakorusu1.jpg?width=800',
                 desc: '15 Temmuz Şehitler Köprüsü’nü tam cepheden gören ahşap seyir terasları, yürüyüş parkurları ve doğa alanlarıyla öne çıkan seyir noktası.',
                 tip: 'Köprü ışıklarının yandığı akşam saatlerinde panoramik manzara eşsizdir.',
                 tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş']
@@ -1323,7 +1378,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Valide-i Atik / Toptaşı',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Atik_Valide_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Atik_Valide_Camii.jpg?width=800',
                 desc: 'Nurbanu Sultan adına Mimar Sinan’ın son büyük külliyesi olarak inşa edilen; medrese, darüşşifa, kervansaray ve hamamdan oluşan dev kompleks.',
                 tip: 'Avludaki asırlık çınarların altında Mimar Sinan’ın mekan kurgusunu sakinlikle inceleyin.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1334,7 +1389,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Valide-i Atik',
                 category: 'Tarihi Hamam',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87inili_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cinili_Mosque_(Uskudar)_DSCF4383.jpg?width=800',
                 desc: 'Kösem Sultan tarafından 1640 yılında yaptırılan, 17. yüzyıl İznik ve Kütahya çinileriyle bezeli cami ve bitişiğindeki tarihi çifte hamam.',
                 tip: 'Caminin iç duvarlarındaki turkuaz ağırlıklı çini panoları mutlaka yakından görün.',
                 tags: ['Tarihi Mekan']
@@ -1345,7 +1400,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Üsküdar Merkez',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aziz_Mahmud_H%C3%BCdayi_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aziz_Mahmud_H%C3%BCdayi_Camii_2.jpg?width=800',
                 desc: 'İstanbul’un manevi önderlerinden Aziz Mahmud Hüdayi’nin 1595 yılında kurduğu dergah, cami, türbe ve tarihi çeşmelerden oluşan külliye.',
                 tip: 'Külliye avlusundan Üsküdar çatılarına ve Boğaz’a açılan dar tarihi sokakları takip edin.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1356,7 +1411,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Üsküdar Meydanı',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yeni_Valide_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul_asv2021-11_img09_Yeni_Valide_Mosque.jpg?width=800',
                 desc: 'Sultan III. Ahmed’in annesi Gülnuş Emetullah Valide Sultan adına 1710 yılında yaptırılan, Lale Devri zarafetini yansıtan külliye.',
                 tip: 'Caminin köşesindeki kuş evlerini ve oymalı mermer sebili incelemeyi unutmayın.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1367,7 +1422,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Selimiye',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Selimiye_Barracks.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Selimiye_K%C4%B1%C5%9Flas%C4%B1.jpg?width=800',
                 desc: 'Sultan III. Selim tarafından kurulan ve modern hemşireliğin öncüsü Florence Nightingale’in Kırım Savaşı sırasında görev yaptığı tarihi kışla.',
                 tip: 'Kışlanın kuzeybatı kulesindeki müze odası randevu ile ziyaret edilebilmektedir.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1378,7 +1433,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Selimiye',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%BCy%C3%BCk_Selimiye_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Selimiye_K%C4%B1%C5%9Flas%C4%B1_(cropped-01).jpg?width=800',
                 desc: 'Sultan III. Selim tarafından Nizam-ı Cedid külliyesinin parçası olarak inşa ettirilen, geniş kubbesi ve mermer hünkar mahfiliyle dikkat çeken cami.',
                 tip: 'Cami çevresindeki tarihi muvakkithane ve taş kemerli sokakları gezin.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1389,7 +1444,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Üsküdar Sahili',
                 category: 'Kafe & Restoran',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%9Csk%C3%BCdar_coast.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/K%C4%B1z_Kulesi_-_%C3%9Csk%C3%BCdar-%C4%B0stanbul.jpg?width=800',
                 desc: 'Devasa cam kubbesi, binlerce kitaplık kütüphanesi, sergi salonu ve Boğaz’a bakan çalışma alanlarıyla modern kültür ve kafe durağı.',
                 tip: 'Orta kubbe altındaki kütüphane bölümünde kitap okuduktan sonra sahil terasına geçin.',
                 tags: ['Boğaz Manzaralı', 'Ücretsiz Giriş']
@@ -1400,7 +1455,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Bağlarbaşı',
                 category: 'Kafe & Restoran',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ba%C4%9Flarba%C5%9F%C4%B1_%C3%9Csk%C3%BCdar.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/AT%C4%B0K_VAL%C4%B0DE.JPG?width=800',
                 desc: 'Tarihi tramvay deposunun restore edilmesiyle kültür sanat merkezi ve kitap kafeye dönüştürülen yüksek tavanlı endüstriyel miras yapısı.',
                 tip: 'Kış bahçesi bölümünde sakin bir çalışma veya okuma molası verebilirsiniz.',
                 tags: ['Tarihi Mekan']
@@ -1411,7 +1466,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Karacaahmet / Bağlarbaşı',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C5%9Eakirin_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C5%9Eakirin_Camii_%C3%9Csk%C3%BCdar.jpg?width=800',
                 desc: 'Modern cami mimarisinin dünyadaki en özgün örneklerinden biri olan, su damlası formlu avizesi ve cam mihrabıyla tanınan çağdaş eser.',
                 tip: 'İç mekandaki hat sanatı ve ışık oyunlarını öğle güneşinde gözlemleyin.',
                 tags: ['Ücretsiz Giriş']
@@ -1422,7 +1477,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Beylerbeyi',
                 category: 'Tarihi Hamam',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi_Mosque_and_coast.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi_Mosque_of_Istanbul.jpg?width=800',
                 desc: '1778 yılında Sultan I. Abdülhamid tarafından Beylerbeyi Külliyesi’ne gelir getirmesi amacıyla yaptırılan geleneksel Osmanlı hamamı.',
                 tip: 'Beylerbeyi İskelesi ve Saray gezisi sonrasında tarihi atmosferi deneyimleyebilirsiniz.',
                 tags: ['Tarihi Mekan']
@@ -1433,7 +1488,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Çengelköy',
                 category: 'Tarihi Hamam',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87engelk%C3%B6y_Istanbul.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87engelkoy.jpg?width=800',
                 desc: 'Çengelköy çarşısının merkezinde yer alan, kubbeli sıcaklık bölümü ve mermer kurnalarıyla semtin köklü hamam kültürünü yaşatan yapı.',
                 tip: 'Çengelköy sokaklarını gezdikten sonra tarihi çarşı dokusunu keşfedin.',
                 tags: ['Tarihi Mekan']
@@ -1444,7 +1499,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Kandilli',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kandilli_Istanbul.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/KibrisliMehmedEminPashaYali_Kandilli_Istanbul_Turkey.jpg?width=800',
                 desc: '1868 yılında Rasathane-i Amire olarak kurulan, Boğaz’ın en dar ve akıntılı noktasına hakim tepede konumlanan köklü bilim kurumu.',
                 tip: 'Kandilli iskelesinden yukarı çıkan tarihi yokuşta Boğaz’ın iki yakasını seyredin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1455,7 +1510,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Vaniköy Sahili',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vanik%C3%B6y_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vanik%C3%B6y_Cami.jpg?width=800',
                 desc: '1665 yılında Vani Mehmed Efendi tarafından deniz kıyısında yaptırılan, ahşap çatısı ve hünkar mahfiliyle Boğaz’ın en zarif yalı camilerinden biri.',
                 tip: 'Restorasyon sonrası özgün ahşap dokusuna kavuşan sahil cephesini yakından görün.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1466,7 +1521,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Küçük Çamlıca',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%BC%C3%A7%C3%BCk_%C3%87aml%C4%B1ca_Korusu.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87aml%C4%B1ca_Kulesi.jpg?width=800',
                 desc: 'Cihannüma, Topkapı ve Sofa köşklerini barındıran, bahar aylarında lale ve erguvan şölenine sahne olan tarihi koru.',
                 tip: 'Topkapı Köşkü önündeki bahçeden Marmara Denizi ve Adalar manzarasını izleyin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1477,7 +1532,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Büyük Çamlıca',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87aml%C4%B1ca_Hill_Istanbul.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87aml%C4%B1ca_Camii-Mosque.jpg?width=800',
                 desc: 'İstanbul’un en bilinen seyir tepelerinden biri olan, asırlık fıstık çamları ve Boğaz’a hakim yürüyüş yollarıyla ünlü doğa alanı.',
                 tip: 'Gün batımında Haliç ve Tarihi Yarımada siluetinin kızıllığını izleyin.',
                 tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş']
@@ -1488,7 +1543,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Altunizade / Koşuyolu',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Valideba%C4%9F_Korusu.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/G%C3%BCne%C5%9F_ve_a%C4%9Fa%C3%A7lar_Valideba%C4%9F_Korusu.jpg?width=800',
                 desc: 'Anadolu Yakası’nın ikinci büyük yeşil alanı olan, yüzlerce kuş türüne ve anıt ağaçlara ev sahipliği yapan birinci derece doğal sit alanı.',
                 tip: 'Sabah kuş sesleri eşliğinde korunun toprak patikalarında yürüyüş yapın.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1499,7 +1554,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Beylerbeyi İskele',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi_Camii.jpg?width=800',
                 desc: '1778 yılında Sultan I. Abdülhamid tarafından deniz kıyısında yaptırılan, tek kubbeli barok-rokoko detayları ve zengin çinileriyle tanınan yalı camii.',
                 tip: 'Deniz tarafındaki revaklı girişi ve iç mekandaki kalem işi süslemeleri inceleyin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1510,7 +1565,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Üsküdar Sahil',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rum_Mehmed_Pasha_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rum_Mehmed_Pasha_Mosque,_%C3%9Csk%C3%BCdar.jpg?width=800',
                 desc: 'Fatih Sultan Mehmed’in veziriazamlarından Rum Mehmet Paşa tarafından 1471 yılında yaptırılan, erken dönem Osmanlı mimarisinin Üsküdar’daki en eski örneklerinden biri.',
                 tip: 'Bizans ve erken Osmanlı tuğla-taş almaşık duvar örgüsünü yakından gözlemleyin.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1521,7 +1576,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Salacak / Aziz Mahmud',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kites_festival.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mihrimah_Sultan_Mosque_Uskudar_9521.jpg?width=800',
                 desc: 'Türkiye’nin ilk ve tek uçurtma müzesi olan, 6 kıtadan 39 ülkeden toplanmış 3.000’i aşkın uçurtma ve yayının sergilendiği renkli kültür durağı.',
                 tip: 'Çocuklarla birlikte ziyaret edip kendi uçurtmanızı yapma atölyelerine katılabilirsiniz.',
                 tags: ['Ücretsiz Giriş']
@@ -1532,7 +1587,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Üsküdar Merkez',
                 category: 'Kafe & Restoran',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%9Csk%C3%BCdar_Market.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C4%B0STANBUL_%C3%9CSK%C3%9CDAR_KIZKULES%C4%B0.jpg?width=800',
                 desc: 'Üsküdar çarşısının kalbinde yer alan, asırlık esnaf lokantaları, taze Boğaz balıkları ve geleneksel tatlıcılarıyla ünlü gastronomi sokağı.',
                 tip: 'Öğle saatlerinde asırlık esnaf lokantalarında geleneksel Osmanlı-Türk mutfağını tadın.',
                 tags: ['Tarihi Mekan']
@@ -1543,7 +1598,7 @@
                 district: 'Üsküdar',
                 neighborhood: 'Salacak',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salacak_%C3%9Csk%C3%BCdar_sunset.jpg?width=900',
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Maiden's_Tower_(Istanbul).jpg?width=800",
                 desc: 'Kız Kulesi, Topkapı Sarayı, Ayasofya ve Sultanahmet siluetini aynı anda izleme imkanı sunan İstanbul’un en ünlü gün batımı sahili.',
                 tip: 'Gün batımından 30 dakika önce gelip tarihi yarımada siluetinin kızıllığını izleyin.',
                 tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş']
@@ -1556,7 +1611,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Anadolu Kavağı',
                 category: 'Saray, Kasır & Kale',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yoros_Kalesi_2014.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yoros_Kalesi_-_Yoros_Castle_-_panoramio_(1).jpg?width=800',
                 desc: 'İstanbul Boğazı’nın Karadeniz’e açıldığı stratejik tepede yükselen, Doğu Roma ve Ceneviz dönemlerinden kalma ikiz burçlu görkemli kale.',
                 tip: 'Anadolu Kavağı iskelesinden 20 dakikalık yürüyüşle çıkıp Yavuz Sultan Selim Köprüsü’nü tepeden izleyin.',
                 tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1567,7 +1622,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Göksu / Anadolu Hisarı',
                 category: 'Saray, Kasır & Kale',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%BC%C3%A7%C3%BCksu_Palace.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%BC%C3%A7%C3%BCksu_Kasr%C4%B1.jpg?width=800',
                 desc: 'Sultan Abdülmecid tarafından Nigoğos Balyan’a yaptırılan, dantel gibi işlenmiş kabartmalı mermer cephesiyle göz kamaştıran Boğaz kasrı.',
                 tip: 'Deniz cephesindeki barok merdivenleri ve rıhtım çeşmesini yakından inceleyin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1578,7 +1633,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Anadolu Hisarı',
                 category: 'Saray, Kasır & Kale',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadoluhisar%C4%B1.JPG?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadoluhisar%C4%B1.JPG?width=800',
                 desc: '1395 yılında Yıldırım Bayezid tarafından Göksu Deresi’nin Boğaz’a döküldüğü noktada inşa ettirilen, İstanbul’un fethine giden yolun ilk kalesi.',
                 tip: 'Restorasyon sonrası açılan sur içi seyir yolundan Boğaz’ın en dar noktasını izleyin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1589,7 +1644,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Çubuklu',
                 category: 'Saray, Kasır & Kale',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Khedive_Palace.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/H%C4%B1div_Kasr%C4%B1.jpg?width=800',
                 desc: '1907 yılında Mısır Hidivi II. Abbas Hilmi Paşa tarafından yaptırılan, Art Nouveau üslubundaki zarif kulesi ve gül bahçeleriyle ünlü tarihi kasır.',
                 tip: 'Bahar aylarında yüzlerce çeşit lale ve gülün açtığı koru bahçesinde yürüyüş yapın.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1600,7 +1655,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Yalıköy / Hünkar İskelesi',
                 category: 'Saray, Kasır & Kale',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_Mecidiye_Kasr%C4%B1.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_Mecidiye_Pavilion.jpg?width=800',
                 desc: 'Mısır Valisi Kavalalı Mehmed Ali Paşa tarafından Sultan Abdülmecid’e hediye olarak yaptırılan, Boğaz’ın ilk kagir kasrı.',
                 tip: 'İç mekandaki somaki mermer kaplamalar ve dev kristal avizeleri mutlaka görün.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1611,7 +1666,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Anadolu Kavağı / Yuşa',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Joshua%27s_Hill_Istanbul.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yu%C5%9Fa_Tepesi_verici_-_panoramio.jpg?width=800',
                 desc: 'Deniz seviyesinden 201 metre yükseklikte konumlanan, Boğaz’ın kuzey girişine hakim huzurlu manevi ziyaret ve seyir noktası.',
                 tip: 'Yoros Kalesi ziyaretiyle birleştirerek Boğaz’ın iki yakasını kuş bakışı izleyin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1622,7 +1677,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Kanlıca',
                 category: 'Kafe & Restoran',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kanlica.JPG?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kanlica.JPG?width=800',
                 desc: 'Asırlık çınarların gölgesinde pudra şekerli manda yoğurdu geleneğiyle özdeşleşen, Boğaz’ın en şiirsel koylarından biri.',
                 tip: 'İskele meydanında pudra şekerli veya ballı Kanlıca yoğurdunu deniz kenarında deneyin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1633,7 +1688,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Kanlıca Sırtları',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bosphorus_view_from_Beykoz.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yeni_Marmara_ferry_on_the_Bosphorus_in_Istanbul,_Turkey_001.jpg?width=800',
                 desc: 'Kanlıca sırtlarında Ortaköy’den İstinye’ye kadar uzanan Avrupa Yakası sahil şeridini panaromik gören asırlık fıstık çamı korusu.',
                 tip: 'Özellikle gün batımı saatlerinde Boğaz köprülerini aynı karede yakalayın.',
                 tags: ['Boğaz Manzaralı', 'Gün Batımı']
@@ -1644,7 +1699,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Kavacık / Anadolu Hisarı',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fatih_Sultan_Mehmet_Bridge_from_Ota%C4%9Ftepe.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fatih_Sultan_Mehmet_Bridge,_Istanbul.jpg?width=800',
                 desc: 'Fatih Sultan Mehmet Köprüsü’nün hemen yanı başında yer alan, endemik bitki koleksiyonu ve eşsiz Boğaz teraslarıyla ünlü tema parkı.',
                 tip: 'Köprü ayaklarının hemen üzerindeki seyir terasında fotoğraf çekmeyi unutmayın.',
                 tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş']
@@ -1655,7 +1710,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Beykoz Merkez',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_Glass_and_Crystal_Museum.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Stained_glass_window_from_Ottoman_period,_Beykoz_Glass_and_Crystal_Museum_(2).jpg?width=800',
                 desc: 'Sultan Abdülaziz’in veziri Abraham Paşa’nın tarihi koru içindeki ahır binasının restore edilmesiyle kurulan, Osmanlı Çeşm-i Bülbül sanatını sergileyen müze.',
                 tip: 'Müze bahçesindeki anıt ağaçlar arasında yürüyüp cam üfleme eserlerini inceleyin.',
                 tags: ['Tarihi Mekan']
@@ -1666,7 +1721,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Yalıköy / Beykoz',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_coast_Bosphorus.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kundura.jpg?width=800',
                 desc: '1810 yılında kurulan tarihi Sümerbank Deri ve Kundura Fabrikası’nın dönüştürülmesiyle oluşturulan kültür, hafıza ve sahne sanatları alanı.',
                 tip: 'Kundura Hafıza sergisini gezip Boğaz kıyısındaki iskelede gün batımını izleyin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1677,7 +1732,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Polonezköy',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Polonezk%C3%B6y_nature_panorama.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Polonezkoy_11_images_07599.jpg?width=800',
                 desc: '1842 yılında kurulan tarihi köyün yemyeşil orman parkurları, ahşap anı evi ve doğayla iç içe kültür rotası.',
                 tip: 'Köy merkezindeki Zofia Rızı Anı Evi’ni gezdikten sonra 5 km’lik orman yürüyüş parkuruna girin.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1688,7 +1743,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Riva',
                 category: 'Saray, Kasır & Kale',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Riva_Castle_Istanbul.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Riva_Kalesi_i%C3%A7i_06.jpg?width=800',
                 desc: 'Riva Deresi’nin Karadeniz’e döküldüğü kayalık burunda yer alan tarihi kıyı kalesi ve geniş kumsalıyla Beykoz’un Karadeniz yüzü.',
                 tip: 'Kale burçlarından Karadeniz dalgalarını izleyip sahil boyunca yürüyüş yapın.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1699,7 +1754,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Poyrazköy',
                 category: 'Saray, Kasır & Kale',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Poyrazk%C3%B6y_Istanbul.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yoros_Kalesi_Anadolu_Kava%C4%9F%C4%B1_-_panoramio.jpg?width=800',
                 desc: 'Yavuz Sultan Selim Köprüsü’nün Anadolu ayağında yer alan şirin balıkçı köyü, tarihi kale kalıntıları ve korunaklı koyu.',
                 tip: 'Liman mendireğinden Yavuz Sultan Selim Köprüsü’nün devasa ayaklarını yakından görün.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1710,7 +1765,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Anadolu Feneri',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadolu_Feneri_Lighthouse.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadolu_Deniz_Feneri_5-12-23.jpg?width=800',
                 desc: '1856 yılında Kırım Savaşı sırasında gemilere yol göstermek amacıyla inşa edilen, Karadeniz ile Boğaz’ın birleştiği uçtaki tarihi fener.',
                 tip: 'Fenerin bulunduğu burundan Rumeli Feneri’ne uzanan açık deniz ufkunu seyredin.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1721,7 +1776,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Göksu / Anadolu Hisarı',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/G%C3%B6ksu_Stream_Istanbul.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/G%C3%B6ksu_Deresi_2025.jpg?width=800',
                 desc: 'Osmanlı döneminde “Tatlı Sular” adıyla bilinen, söğüt ağaçlarının suya eğildiği kıyıları ve kayık gezintileriyle ünlü tarihi dere.',
                 tip: 'Dere kenarındaki ahşap iskelelerden kalkan teknelerle Boğaz ağzına kadar kısa bir tur yapın.',
                 tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
@@ -1732,7 +1787,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Paşabahçe / Beykoz',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_Korusu.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_koru1.jpg?width=800',
                 desc: 'Paşabahçe ile Beykoz sırtları arasında uzanan, yapay mağaraları, tarihi havuzları ve asırlık ağaçlarıyla huzurlu doğa parkı.',
                 tip: 'Hafta sonu sabahlarında koru içindeki şelale ve gölet çevresinde yürüyüş yapın.',
                 tags: ['Boğaz Manzaralı', 'Ücretsiz Giriş']
@@ -1743,7 +1798,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Beykoz Meydan',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C4%B0shak_A%C4%9Fa_Fountain_Beykoz.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_ishak_a%C4%9Fa_%C3%A7e%C5%9Fmesi.jpg?width=800',
                 desc: '1746 yılında Gümrük Emini İshak Ağa tarafından yaptırılan, yan yana on lülesinden berrak kaynak suyu akan anıtsal meydan çeşmesi.',
                 tip: 'Beykoz merkez yürüyüşüne bu tarihi on lüleli çeşmenin başından başlayın.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1754,7 +1809,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Beykoz Merkez',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_Istanbul_mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C4%B0shak_A%C4%9Fa_Fountain,_Beykoz_Meadow-4.jpg?width=800',
                 desc: '16. yüzyılda Kanuni Sultan Süleyman’ın bostancıbaşılarından Mustafa Ağa tarafından yaptırılan, Beykoz meydanının en köklü tarihi camisi.',
                 tip: 'İshak Ağa Çeşmesi’nin hemen karşısındaki tarihi hazireyi ve taş işçiliğini inceleyin.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1765,7 +1820,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Kanlıca Meydanı',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kanl%C4%B1ca_Mosque.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kanl%C4%B1ca.jpg?width=800',
                 desc: '1559 yılında Mimar Sinan tarafından Gazi İskender Paşa adına inşa edilen, Kanlıca iskelesinin hemen karşısındaki ahşap çatılı tarihi eser.',
                 tip: 'Kanlıca yoğurdu molasından önce Mimar Sinan’ın bu sade eserini ziyaret edin.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1776,7 +1831,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Akbaba Köyü',
                 category: 'Cami & Türbe',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_village_nature.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz-Soka%C4%9F%C4%B1.jpg?width=800',
                 desc: 'İstanbul’un fethine katılan Akbaba Mehmed Efendi’nin türbesi, asırlık çınarları ve taş köy dokusuyla ünlü tarihi yerleşim.',
                 tip: 'Akbaba deresi boyunca uzanan köy kahvelerinde sakin bir mola verin.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1787,7 +1842,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Paşabahçe',
                 category: 'Tarihi Hamam',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pa%C5%9Fabah%C3%A7e_Beykoz.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pa%C5%9Fabah%C3%A7e_%C4%B0skele_%C3%87e%C5%9Fmesi,_Beykoz,_%C4%B0stanbul.jpg?width=800',
                 desc: 'Paşabahçe sahil yerleşiminin köklü geçmişini yansıtan, kubbeli taş mimarisiyle semtin geleneksel hamam kültürünü yaşatan yapı.',
                 tip: 'Paşabahçe sahil yürüyüşü ve Beykoz Korusu rotasıyla birlikte planlayabilirsiniz.',
                 tags: ['Tarihi Mekan']
@@ -1798,7 +1853,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Anadolu Hisarı',
                 category: 'Tarihi Hamam',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadolu_Hisar%C4%B1_houses.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/GOKSU_DERESI,ANADOLU_HISARI_-_panoramio.jpg?width=800',
                 desc: 'Anadolu Hisarı surlarının hemen yakınında yer alan, yüzyıllardır hisar mahallesi sakinlerine hizmet veren tarihi Osmanlı hamamı.',
                 tip: 'Hisar içi ahşap evler ve Göksu Deresi gezisiyle aynı rotada yer alır.',
                 tags: ['Tarihi Mekan']
@@ -1809,7 +1864,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Anadolu Kavağı',
                 category: 'Kafe & Restoran',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadolu_Kava%C4%9F%C4%B1.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadolu_Kava%C4%9F%C4%B1.jpg?width=800',
                 desc: 'Şehir Hatları Boğaz hattının son iskelesi olan Anadolu Kavağı’nda, deniz kıyısındaki balık restoranları ve nostaljik sahil kahveleri.',
                 tip: 'Yoros Kalesi inişinde sahildeki masalarda midye tava ve mevsim balığı tadın.',
                 tags: ['Boğaz Manzaralı']
@@ -1820,7 +1875,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Çubuklu Sahil',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87ubuklu_Beykoz.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Khedive_Palace.jpg?width=800',
                 desc: '1930’lardan kalma tarihi yakıt silolarının restore edilmesiyle dijital sanat müzesi, kütüphane ve sahne alanına dönüştürülen kültür merkezi.',
                 tip: 'Çubuklu–İstinye arabalı vapur iskelesinin hemen yanındaki sahil promenadında yürüyün.',
                 tags: ['Boğaz Manzaralı', 'Ücretsiz Giriş']
@@ -1831,7 +1886,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Ortaçeşme / Beykoz',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Belgrad_or_Beykoz_forest.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adampol_Polonezkoy_7261_Nevit.JPG?width=800',
                 desc: 'Buz gibi kaynak suyuyla adını tarihe yazdıran, kestane ve gürgen ağaçlarıyla çevrili serin orman dinlenme alanı.',
                 tip: 'Sıcak yaz günlerinde Beykoz ormanlarının en serin yürüyüş duraklarından biridir.',
                 tags: ['Ücretsiz Giriş']
@@ -1842,7 +1897,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Tokatköy / Beykoz',
                 category: 'Müze & Kültür',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ottoman_fountain_Istanbul.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C5%9Eehitlik_Caddesi_%C3%87e%C5%9Fmesi_uzaktan,_Pa%C5%9Fabah%C3%A7e,_Beykoz,_%C4%B0stanbul_2024.jpg?width=800',
                 desc: 'Osmanlı saray mutfağına özel olarak taşınan şifalı kaynak suyu ve 18. yüzyıldan kalma kitabeli tarihi çeşme yapısı.',
                 tip: 'Tokatköy orman sınırındaki tarihi taş çeşmenin kitabesini yakından inceleyin.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1853,7 +1908,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Elmalı / Beykoz',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Elmal%C4%B1_Dam_Istanbul.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Riva_deresi_1080232_1080262.jpg?width=800',
                 desc: '1893 ve 1955 tarihli iki tarihi baraj gölünü çevreleyen, göl manzaralı yürüyüş yolları ve zengin bitki örtüsüyle öne çıkan doğa parkı.',
                 tip: 'Göl kıyısındaki ahşap köprü ve seyir noktalarında sabah yürüyüşü yapın.',
                 tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
@@ -1864,7 +1919,7 @@
                 district: 'Beykoz',
                 neighborhood: 'Göztepe / Kavacık',
                 category: 'Park, Koru & Doğa',
-                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_forest_trail.jpg?width=900',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fatih_Sultan_Mehmet_Bridge_from_Otagtepe_(cropped).jpg?width=800',
                 desc: 'Anadolu Hisarı ve Kavacık sırtları arasında yer alan, doğa yürüyüşü parkurları ve orman içi dinlenme alanlarıyla sakin bir kaçış noktası.',
                 tip: 'Otağtepe Fatih Korusu ziyaretiyle birlikte doğa rotanıza ekleyebilirsiniz.',
                 tags: ['Ücretsiz Giriş']
@@ -1967,8 +2022,83 @@
 
         function handleVenueImgError(imgEl) {
             if (!imgEl) return;
+            const title = imgEl.dataset.title || '';
+            const district = imgEl.dataset.district || 'İstanbul';
+            const category = imgEl.dataset.category || '';
+
+            // 1. Aşama: Wikimedia Commons API üzerinden canlı gerçek fotoğraf ara
+            if (!imgEl.dataset.apiRetried && title) {
+                imgEl.dataset.apiRetried = '1';
+                const cleanQuery = `${title.split('(')[0].trim()} ${district} Istanbul`;
+                const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanQuery)}&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*`;
+                fetch(apiUrl)
+                    .then(res => res.json())
+                    .then(data => {
+                        const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+                        const validImg = pages
+                            .map(p => p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url)
+                            .find(u => u && /\.(jpg|jpeg|png|webp)(\?|$)/i.test(u));
+                        if (validImg) {
+                            imgEl.src = validImg;
+                        } else {
+                            imgEl.onerror = null;
+                            imgEl.src = createVenueFallbackSvg(title, district, category);
+                        }
+                    })
+                    .catch(() => {
+                        imgEl.onerror = null;
+                        imgEl.src = createVenueFallbackSvg(title, district, category);
+                    });
+                return;
+            }
+
+            // 2. Aşama: Çevrimdışı durumda editoryal mimari illüstrasyon göster
             imgEl.onerror = null;
-            imgEl.src = createVenueFallbackSvg(imgEl.dataset.title, imgEl.dataset.district, imgEl.dataset.category);
+            imgEl.src = createVenueFallbackSvg(title, district, category);
+        }
+
+        // Wikimedia Commons toplu CDN çözümleyicisi (301/429 yönlendirme gecikmelerini önler)
+        async function resolveDirectWikimediaUrls() {
+            try {
+                const fileMap = new Map();
+                venuesData.forEach(v => {
+                    const match = v.image.match(/Special:FilePath\/([^?]+)/);
+                    if (match && match[1]) {
+                        const decodedName = decodeURIComponent(match[1]).replace(/_/g, ' ');
+                        if (!fileMap.has(decodedName)) fileMap.set(decodedName, []);
+                        fileMap.get(decodedName).push(v);
+                    }
+                });
+
+                const uniqueTitles = Array.from(fileMap.keys()).map(name => `File:${name}`);
+                for (let i = 0; i < uniqueTitles.length; i += 45) {
+                    const batch = uniqueTitles.slice(i, i + 45);
+                    const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(batch.join('|'))}&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*`;
+                    const res = await fetch(apiUrl);
+                    const data = await res.json();
+                    if (!data?.query?.pages) continue;
+
+                    const normalizedMap = {};
+                    (data.query.normalized || []).forEach(n => {
+                        normalizedMap[n.to] = n.from;
+                    });
+
+                    Object.values(data.query.pages).forEach(page => {
+                        const thumb = page.imageinfo?.[0]?.thumburl || page.imageinfo?.[0]?.url;
+                        if (!thumb) return;
+                        const originalTitle = (normalizedMap[page.title] || page.title || '').replace(/^File:/i, '');
+                        const matchedVenues = fileMap.get(originalTitle);
+                        if (matchedVenues) {
+                            matchedVenues.forEach(v => {
+                                v.image = thumb;
+                            });
+                        }
+                    });
+                }
+                renderVenues();
+            } catch (err) {
+                // Yedek olarak Special:FilePath adresleri aktif kalır
+            }
         }
 
         // =========================================================================
@@ -1976,6 +2106,7 @@
         // =========================================================================
         function renderNeighborhoodPills() {
             const container = document.getElementById('neighborhoodFiltersContainer');
+            const selectEl = document.getElementById('neighborhoodSelect');
             const regionBadge = document.getElementById('activeRegionBadge');
             if (!container) return;
 
@@ -1997,9 +2128,43 @@
             }
 
             const allBtnActive = selectedNeighborhood === 'Tümü';
-            const allLabel = selectedDistrict === 'Tümü' ? 'Tüm Semtler' : `${selectedDistrict} Tümü`;
+            const totalScopeCount = selectedDistrict === 'Tümü'
+                ? venuesData.length
+                : venuesData.filter(v => v.district === selectedDistrict).length;
+            const allLabel = selectedDistrict === 'Tümü'
+                ? `Tüm Semtler (${totalScopeCount})`
+                : `${selectedDistrict} Tümü (${totalScopeCount})`;
+
+            // 1. Dropdown (<select>) Seçeneklerini Senkronize Et
+            if (selectEl) {
+                let selectHtml = `<option value="Tümü">${allLabel}</option>`;
+                if (selectedDistrict === 'Tümü') {
+                    const uskudarItems = popularNeighborhoodCatalog.filter(i => i.district === 'Üsküdar');
+                    const beykozItems = popularNeighborhoodCatalog.filter(i => i.district === 'Beykoz');
+                    selectHtml += `<optgroup label="Üsküdar Yakası (33 Durak)">`;
+                    selectHtml += uskudarItems.map(item => {
+                        const count = venuesData.filter(v => getVenueNeighborhoodGroup(v) === item.key).length;
+                        return `<option value="${item.key}">${item.label} (${count} durak)</option>`;
+                    }).join('');
+                    selectHtml += `</optgroup><optgroup label="Beykoz Yakası (29 Durak)">`;
+                    selectHtml += beykozItems.map(item => {
+                        const count = venuesData.filter(v => getVenueNeighborhoodGroup(v) === item.key).length;
+                        return `<option value="${item.key}">${item.label} (${count} durak)</option>`;
+                    }).join('');
+                    selectHtml += `</optgroup>`;
+                } else {
+                    selectHtml += availableNeighborhoods.map(item => {
+                        const count = venuesData.filter(v => getVenueNeighborhoodGroup(v) === item.key).length;
+                        return `<option value="${item.key}">${item.label} (${count} durak)</option>`;
+                    }).join('');
+                }
+                selectEl.innerHTML = selectHtml;
+                selectEl.value = selectedNeighborhood;
+            }
+
+            // 2. Yatay Kaydırmalı / Çevirmeli Semt Şeridini Oluştur
             let html = `
-                <button type="button" onclick="setNeighborhood('Tümü')" class="px-3 py-1.5 rounded-full text-xs font-bold transition-all ${allBtnActive ? 'bg-bosphorus text-gold shadow-sm' : 'bg-white border border-stone text-bosphorus hover:border-gold'}">
+                <button type="button" data-neighborhood="Tümü" onclick="setNeighborhood('Tümü')" class="snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${allBtnActive ? 'bg-bosphorus text-gold shadow-sm' : 'bg-white border border-stone text-bosphorus hover:border-gold'}">
                     ${allLabel}
                 </button>
             `;
@@ -2012,7 +2177,7 @@
                     : '';
 
                 return `
-                    <button type="button" onclick="setNeighborhood('${item.key}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${isActive ? 'bg-iznik text-white shadow-sm' : 'bg-white border border-stone text-bosphorus hover:border-gold'}">
+                    <button type="button" data-neighborhood="${item.key}" onclick="setNeighborhood('${item.key}')" class="snap-start shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${isActive ? 'bg-iznik text-white shadow-sm' : 'bg-white border border-stone text-bosphorus hover:border-gold'}">
                         ${districtDot}
                         <span>${item.label}</span>
                         <span class="text-[10px] opacity-75">(${count})</span>
@@ -2021,126 +2186,57 @@
             }).join('');
 
             container.innerHTML = html;
+
+            // Seçili semt etiketini şerit içinde yumuşakça ortala
+            const activePill = container.querySelector(`[data-neighborhood="${selectedNeighborhood}"]`);
+            if (activePill) {
+                const targetLeft = activePill.offsetLeft - (container.clientWidth / 2) + (activePill.clientWidth / 2);
+                container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+            }
         }
 
-        function updateCategoryCounts() {
-            const container = document.getElementById('categoryFiltersContainer');
+        function scrollNeighborhoodCarousel(direction) {
+            const container = document.getElementById('neighborhoodFiltersContainer');
             if (!container) return;
-
-            const categories = [
-                { key: 'Tümü', label: 'Tüm Kategoriler' },
-                { key: 'Saray, Kasır & Kale', label: '🏰 Saray, Kasır & Kale' },
-                { key: 'Tarihi Hamam', label: '♨️ Tarihi Hamam' },
-                { key: 'Cami & Türbe', label: '🕌 Cami & Türbe' },
-                { key: 'Kafe & Restoran', label: '☕ Kafe & Restoran' },
-                { key: 'Müze & Kültür', label: '🏛️ Müze & Kültür' },
-                { key: 'Park, Koru & Doğa', label: '🌲 Park, Koru & Doğa' }
-            ];
-
-            const baseScope = venuesData.filter(v => {
-                const matchDistrict = selectedDistrict === 'Tümü' || v.district === selectedDistrict;
-                const matchNeighborhood = selectedNeighborhood === 'Tümü' || getVenueNeighborhoodGroup(v) === selectedNeighborhood;
-                return matchDistrict && matchNeighborhood;
-            });
-
-            container.innerHTML = categories.map(cat => {
-                const count = cat.key === 'Tümü'
-                    ? baseScope.length
-                    : baseScope.filter(v => v.category === cat.key).length;
-                const isSelected = selectedCategory === cat.key;
-                return `
-                    <button type="button" onclick="setCategory('${cat.key}')" data-category="${cat.key}" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${isSelected ? 'bg-gold text-bosphorus shadow-sm' : 'bg-cream text-bosphorus hover:bg-stone/60'}">
-                        ${cat.label} <span class="opacity-75">(${count})</span>
-                    </button>
-                `;
-            }).join('');
+            container.scrollBy({ left: direction * 240, behavior: 'smooth' });
         }
 
-        function renderVenues() {
-            const grid = document.getElementById('venuesGrid');
-            const emptyState = document.getElementById('emptyState');
-            const countLabel = document.getElementById('visibleCountLabel');
-            if (!grid) return;
-
-            const query = (document.getElementById('searchInput')?.value || '').trim().toLocaleLowerCase('tr-TR');
-
-            const filtered = venuesData.filter(v => {
-                const matchDistrict = selectedDistrict === 'Tümü' || v.district === selectedDistrict;
-                const matchNeighborhood = selectedNeighborhood === 'Tümü' || getVenueNeighborhoodGroup(v) === selectedNeighborhood;
-                const matchCategory = selectedCategory === 'Tümü' || v.category === selectedCategory;
-                const matchTags = activeTags.every(tag => v.tags.includes(tag));
-                const matchQuery = !query ||
-                    v.name.toLocaleLowerCase('tr-TR').includes(query) ||
-                    v.neighborhood.toLocaleLowerCase('tr-TR').includes(query) ||
-                    getVenueNeighborhoodGroup(v).toLocaleLowerCase('tr-TR').includes(query) ||
-                    v.category.toLocaleLowerCase('tr-TR').includes(query) ||
-                    v.desc.toLocaleLowerCase('tr-TR').includes(query);
-                return matchDistrict && matchNeighborhood && matchCategory && matchTags && matchQuery;
-            });
-
-            if (countLabel) {
-                countLabel.textContent = `${filtered.length} durak listeleniyor`;
+        function handleNeighborhoodWheel(event) {
+            const container = document.getElementById('neighborhoodFiltersContainer');
+            if (!container) return;
+            if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+                event.preventDefault();
+                container.scrollLeft += event.deltaY;
             }
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                if (emptyState) emptyState.classList.remove('hidden');
-                return;
+        }
+        function setNeighborhood(neighborhoodKey) {
+            selectedNeighborhood = neighborhoodKey;
+            if (neighborhoodKey !== 'Tümü') {
+                const found = popularNeighborhoodCatalog.find(item => item.key === neighborhoodKey);
+                if (found && selectedDistrict !== 'Tümü' && selectedDistrict !== found.district) {
+                    selectedDistrict = found.district;
+                    document.querySelectorAll('.district-btn').forEach(btn => {
+                        const isSelected = btn.dataset.district === selectedDistrict;
+                        btn.className = isSelected
+                            ? 'district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-bosphorus text-white'
+                            : 'district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60';
+                    });
+                }
             }
-
-            if (emptyState) emptyState.classList.add('hidden');
-
-            grid.innerHTML = filtered.map(v => {
-                const isSaved = savedRouteIds.includes(v.id);
-                const badgeClass = v.district === 'Beykoz'
-                    ? 'bg-iznik text-white'
-                    : 'bg-bosphorus text-gold';
-                const escapedTitle = v.name.replace(/"/g, '&quot;');
-
-                return `
-                    <article class="venue-card bg-white/95 rounded-3xl border border-stone overflow-hidden flex flex-col justify-between shadow-sm">
-                        <div>
-                            <div onclick="openDetailModal(${v.id})" class="relative h-52 bg-stone/40 overflow-hidden cursor-pointer group">
-                                <img src="${v.image}" alt="${escapedTitle}" data-title="${escapedTitle}" data-district="${v.district}" data-category="${v.category}" referrerpolicy="no-referrer" loading="lazy" onerror="handleVenueImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                                    <span class="px-3 py-1 rounded-full text-[11px] font-bold shadow-sm ${badgeClass}">${v.district}</span>
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-bosphorus shadow-sm">${v.category}</span>
-                                </div>
-                            </div>
-
-                            <div class="p-5 space-y-2.5">
-                                <div class="text-[11px] font-bold uppercase tracking-wider text-iznik">${v.neighborhood}</div>
-                                <h3 onclick="openDetailModal(${v.id})" class="font-editorial text-xl font-bold text-bosphorus hover:text-iznik transition-colors cursor-pointer leading-snug">
-                                    ${v.name}
-                                </h3>
-                                <p class="text-xs text-bosphorus/75 leading-relaxed line-clamp-3">
-                                    ${v.desc}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="px-5 pb-5 pt-2 space-y-3">
-                            <div class="flex flex-wrap gap-1.5">
-                                ${v.tags.map(t => `<span class="px-2.5 py-1 rounded-full bg-cream border border-stone/80 text-[10px] font-semibold text-bosphorus/75">${t}</span>`).join('')}
-                            </div>
-
-                            <div class="pt-3 border-t border-stone/70 flex items-center justify-between gap-2">
-                                <button type="button" onclick="openDetailModal(${v.id})" class="text-xs font-bold text-bosphorus hover:text-iznik transition-colors">
-                                    Hikayeyi Oku →
-                                </button>
-                                <button type="button" onclick="toggleRouteItem(${v.id})" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${isSaved ? 'bg-gold text-bosphorus' : 'bg-cream border border-stone text-bosphorus hover:border-gold'}">
-                                    ${isSaved ? '✓ Rotada' : '+ Rotaya Ekle'}
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
+            renderNeighborhoodPills();
+            updateCategoryCounts();
+            renderVenues();
+            updateDynamicPencilBackground(neighborhoodKey !== 'Tümü' ? neighborhoodKey : '');
         }
 
         function setDistrict(district) {
             selectedDistrict = district;
-            selectedNeighborhood = 'Tümü';
+            if (selectedNeighborhood !== 'Tümü') {
+                const found = popularNeighborhoodCatalog.find(item => item.key === selectedNeighborhood);
+                if (!found || (district !== 'Tümü' && found.district !== district)) {
+                    selectedNeighborhood = 'Tümü';
+                }
+            }
             document.querySelectorAll('.district-btn').forEach(btn => {
                 const isSelected = btn.dataset.district === district;
                 btn.className = isSelected
@@ -2153,119 +2249,262 @@
             updateDynamicPencilBackground();
         }
 
-        function setNeighborhood(neighborhoodKey) {
-            selectedNeighborhood = neighborhoodKey;
-            if (neighborhoodKey !== 'Tümü') {
-                const found = popularNeighborhoodCatalog.find(item => item.key === neighborhoodKey);
-                if (found && selectedDistrict !== 'Tümü' && selectedDistrict !== found.district) {
-                    selectedDistrict = found.district;
-                }
+        function scrollCategoryCarousel(direction) {
+            const container = document.getElementById('categoryFiltersContainer');
+            if (!container) return;
+            container.scrollBy({ left: direction * 240, behavior: 'smooth' });
+        }
+
+        function handleCategoryWheel(event) {
+            const container = document.getElementById('categoryFiltersContainer');
+            if (!container) return;
+            if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+                event.preventDefault();
+                container.scrollLeft += event.deltaY;
             }
-            renderNeighborhoodPills();
-            updateCategoryCounts();
-            renderVenues();
-            updateDynamicPencilBackground(neighborhoodKey !== 'Tümü' ? neighborhoodKey : '');
         }
 
         function setCategory(category) {
             selectedCategory = category;
+            const selectEl = document.getElementById('categorySelect');
+            if (selectEl) {
+                selectEl.value = category;
+            }
+
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                const isSelected = btn.dataset.category === category;
+                btn.className = isSelected
+                    ? 'category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gold text-bosphorus shadow-sm'
+                    : 'category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white border border-stone text-bosphorus hover:border-gold';
+            });
+
+            const container = document.getElementById('categoryFiltersContainer');
+            const activeBtn = container?.querySelector(`[data-category="${category}"]`);
+            if (container && activeBtn) {
+                const targetLeft = activeBtn.offsetLeft - (container.clientWidth / 2) + (activeBtn.clientWidth / 2);
+                container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+            }
+
             updateCategoryCounts();
             renderVenues();
             updateDynamicPencilBackground();
         }
 
-        function toggleTagFilter(tag) {
-            const idx = activeTags.indexOf(tag);
-            if (idx > -1) {
-                activeTags.splice(idx, 1);
-            } else {
-                activeTags.push(tag);
+        function updateCategoryCounts() {
+            const categoryLabels = {
+                'Tümü': 'Tüm Kategoriler',
+                'Saray, Kasır & Kale': '🏰 Saray, Kasır & Kale',
+                'Tarihi Hamam': '♨️ Tarihi Hamam',
+                'Cami & Türbe': '🕌 Cami & Türbe',
+                'Kafe & Restoran': '☕ Kafe & Restoran',
+                'Müze & Kültür': '🏛️ Müze & Kültür',
+                'Park, Koru & Doğa': '🌲 Park, Koru & Doğa'
+            };
+
+            const scopedVenues = venuesData.filter(v => {
+                const matchDistrict = selectedDistrict === 'Tümü' || v.district === selectedDistrict;
+                const matchNeighborhood = selectedNeighborhood === 'Tümü' || getVenueNeighborhoodGroup(v) === selectedNeighborhood;
+                return matchDistrict && matchNeighborhood;
+            });
+
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                const cat = btn.dataset.category;
+                const count = cat === 'Tümü'
+                    ? scopedVenues.length
+                    : scopedVenues.filter(v => v.category === cat).length;
+                const baseLabel = categoryLabels[cat] || cat;
+                btn.textContent = `${baseLabel} (${count})`;
+            });
+
+            const selectEl = document.getElementById('categorySelect');
+            if (selectEl) {
+                selectEl.innerHTML = Object.entries(categoryLabels).map(([catKey, label]) => {
+                    const count = catKey === 'Tümü'
+                        ? scopedVenues.length
+                        : scopedVenues.filter(v => v.category === catKey).length;
+                    return `<option value="${catKey}">${label} (${count} durak)</option>`;
+                }).join('');
+                selectEl.value = selectedCategory;
             }
-            document.querySelectorAll('.tag-btn').forEach(btn => {
-                const active = activeTags.includes(btn.dataset.tag);
-                btn.className = active
-                    ? 'tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-bosphorus bg-bosphorus text-gold transition-all'
-                    : 'tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-stone bg-cream text-bosphorus hover:bg-stone/50 transition-all';
-            });
-            renderVenues();
-            updateDynamicPencilBackground();
+
+            const badgeEl = document.getElementById('activeCategoryBadge');
+            if (badgeEl) {
+                const activeCount = selectedCategory === 'Tümü'
+                    ? scopedVenues.length
+                    : scopedVenues.filter(v => v.category === selectedCategory).length;
+                const activeLabel = categoryLabels[selectedCategory] || selectedCategory;
+                badgeEl.textContent = `${activeLabel} (${activeCount} Durak)`;
+            }
         }
 
-        let searchPencilDebounce = null;
-        function handleSearchInput() {
-            renderVenues();
-            clearTimeout(searchPencilDebounce);
-            searchPencilDebounce = setTimeout(() => {
-                updateDynamicPencilBackground();
-            }, 300);
-        }
-
-        function resetFilters() {
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) searchInput.value = '';
-            activeTags = [];
-            document.querySelectorAll('.tag-btn').forEach(btn => {
-                btn.className = 'tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-stone bg-cream text-bosphorus hover:bg-stone/50 transition-all';
-            });
-            selectedDistrict = 'Tümü';
-            selectedNeighborhood = 'Tümü';
-            selectedCategory = 'Tümü';
+        function toggleTagFilter(tag) {
+// ... existing code ... -->
             document.querySelectorAll('.district-btn').forEach(btn => {
                 const isSelected = btn.dataset.district === 'Tümü';
                 btn.className = isSelected
                     ? 'district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-bosphorus text-white'
                     : 'district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60';
             });
+
+            const categorySelectEl = document.getElementById('categorySelect');
+            if (categorySelectEl) categorySelectEl.value = 'Tümü';
+
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                const isSelected = btn.dataset.category === 'Tümü';
+                btn.className = isSelected
+                    ? 'category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gold text-bosphorus shadow-sm'
+                    : 'category-btn snap-start shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white border border-stone text-bosphorus hover:border-gold';
+            });
+
+            document.querySelectorAll('.tag-btn').forEach(btn => {
+                btn.className = 'tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-stone bg-cream text-bosphorus hover:bg-stone/50 transition-all';
+            });
+
             renderNeighborhoodPills();
             updateCategoryCounts();
             renderVenues();
             updateDynamicPencilBackground();
         }
 
+        function renderVenues() {
+            const grid = document.getElementById('venuesGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('visibleCountLabel');
+            if (!grid) return;
+
+            const rawQuery = (document.getElementById('searchInput')?.value || '').trim().toLocaleLowerCase('tr-TR');
+
+            const filtered = venuesData.filter(v => {
+                const matchDistrict = selectedDistrict === 'Tümü' || v.district === selectedDistrict;
+                const matchNeighborhood = selectedNeighborhood === 'Tümü' || getVenueNeighborhoodGroup(v) === selectedNeighborhood;
+                const matchCategory = selectedCategory === 'Tümü' || v.category === selectedCategory;
+                const matchTags = activeTags.every(tag => v.tags.includes(tag));
+
+                let matchSearch = true;
+                if (rawQuery) {
+                    const haystack = `${v.name} ${v.district} ${v.neighborhood} ${v.category} ${v.desc} ${v.tags.join(' ')}`.toLocaleLowerCase('tr-TR');
+                    matchSearch = haystack.includes(rawQuery);
+                }
+
+                return matchDistrict && matchNeighborhood && matchCategory && matchTags && matchSearch;
+            });
+
+            if (countLabel) {
+                countLabel.textContent = `${filtered.length} durak listeleniyor`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState?.classList.remove('hidden');
+                return;
+            }
+
+            emptyState?.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(v => {
+                const isSaved = savedRouteIds.includes(v.id);
+                const districtBadgeClass = v.district === 'Beykoz'
+                    ? 'bg-iznik text-white'
+                    : 'bg-bosphorus text-gold';
+                const safeTitleAttr = v.name.replace(/"/g, '&quot;');
+                const safeCategoryAttr = v.category.replace(/"/g, '&quot;');
+
+                return `
+                    <article class="venue-card bg-white/95 rounded-3xl border border-stone overflow-hidden flex flex-col justify-between shadow-editorial">
+                        <div>
+                            <div onclick="openDetailModal(${v.id})" class="cursor-pointer relative h-52 bg-stone/40 overflow-hidden group">
+                                <img src="${v.image}" alt="${safeTitleAttr}" data-title="${safeTitleAttr}" data-district="${v.district}" data-category="${safeCategoryAttr}" referrerpolicy="no-referrer" loading="lazy" onerror="handleVenueImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-bosphorus/55 via-transparent to-transparent"></div>
+                                <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
+                                    <span class="px-3 py-1 rounded-full text-[11px] font-bold shadow-sm ${districtBadgeClass}">${v.district}</span>
+                                    <span class="px-3 py-1 rounded-full bg-white/95 text-bosphorus text-[11px] font-bold shadow-sm">${v.category}</span>
+                                </div>
+                                <span class="absolute bottom-3 right-3.5 px-2.5 py-0.5 rounded-full bg-bosphorus/75 text-cream text-[10px] font-bold">#${v.id}</span>
+                            </div>
+
+                            <div class="p-5 space-y-2.5">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-iznik">${v.neighborhood}</p>
+                                <h3 onclick="openDetailModal(${v.id})" class="cursor-pointer font-editorial text-lg sm:text-xl font-bold text-bosphorus hover:text-iznik transition-colors leading-snug">
+                                    ${v.name}
+                                </h3>
+                                <p class="text-xs text-bosphorus/75 leading-relaxed line-clamp-3">
+                                    ${v.desc}
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    ${v.tags.map(tag => `<span class="px-2.5 py-0.5 rounded-full bg-cream border border-stone/80 text-[10px] font-semibold text-bosphorus/80">${tag}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-5 py-3.5 bg-cream/60 border-t border-stone/70 flex items-center justify-between gap-2">
+                            <button type="button" onclick="openDetailModal(${v.id})" class="text-xs font-bold text-bosphorus hover:text-iznik transition-colors">
+                                Detay & Hikaye →
+                            </button>
+                            <button type="button" onclick="toggleRouteItem(${v.id})" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold transition-all ${isSaved ? 'bg-gold text-bosphorus shadow-sm' : 'bg-white border border-stone text-bosphorus hover:border-gold'}">
+                                ${isSaved ? '✓ Rotada' : '+ Rotaya Ekle'}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
         // =========================================================================
-        // 8. EL ÇİZİMİ PANORAMA ATMOSFER & DURAK KONTROLLERİ
+        // 8. EL ÇİZİMİ PANORAMA ATMOSFER & DURAK SEÇİM KONTROLLERİ
         // =========================================================================
         function setSketchMood(mood) {
             const wrapper = document.getElementById('sketchCanvasWrapper');
+            const starsGroup = document.getElementById('sketchStarsGroup');
             const orb = document.getElementById('sketchCelestialOrb');
-            const stars = document.getElementById('sketchStarsGroup');
-            ['morning', 'sunset', 'night'].forEach(m => {
-                const btn = document.getElementById(`moodBtn-${m}`);
+            const glow = document.getElementById('sketchCelestialGlow');
+
+            const moods = {
+                morning: 'linear-gradient(180deg, #FBF9F4 0%, #F3EDE2 68%, #DFECEE 100%)',
+                sunset: 'linear-gradient(180deg, #FDE8D7 0%, #F7C59F 62%, #C9D6DF 100%)',
+                night: 'linear-gradient(180deg, #0B192C 0%, #162B49 65%, #123B49 100%)'
+            };
+
+            if (wrapper && moods[mood]) {
+                wrapper.style.background = moods[mood];
+            }
+            if (starsGroup) {
+                starsGroup.setAttribute('opacity', mood === 'night' ? '0.85' : '0');
+            }
+            if (orb && glow) {
+                if (mood === 'night') {
+                    orb.setAttribute('fill', '#FAF8F5');
+                    orb.setAttribute('fill-opacity', '0.65');
+                    glow.setAttribute('opacity', '0.35');
+                } else if (mood === 'sunset') {
+                    orb.setAttribute('fill', '#E07A5F');
+                    orb.setAttribute('fill-opacity', '0.45');
+                    glow.setAttribute('opacity', '0.9');
+                } else {
+                    orb.setAttribute('fill', '#C9A24D');
+                    orb.setAttribute('fill-opacity', '0.24');
+                    glow.setAttribute('opacity', '0.75');
+                }
+            }
+
+            ['morning', 'sunset', 'night'].forEach(key => {
+                const btn = document.getElementById(`moodBtn-${key}`);
                 if (!btn) return;
-                btn.className = m === mood
+                btn.className = key === mood
                     ? 'px-3 py-1 rounded-full bg-bosphorus text-gold transition-all'
                     : 'px-3 py-1 rounded-full text-bosphorus/70 hover:text-bosphorus transition-all';
             });
-
-            if (!wrapper) return;
-            if (mood === 'morning') {
-                wrapper.style.background = 'linear-gradient(180deg, #FBF9F4 0%, #F3EDE2 68%, #DFECEE 100%)';
-                if (orb) orb.setAttribute('fill', '#C9A24D');
-                if (stars) stars.setAttribute('opacity', '0');
-            } else if (mood === 'sunset') {
-                wrapper.style.background = 'linear-gradient(180deg, #FDF1E2 0%, #F5D5B8 64%, #D9E2E8 100%)';
-                if (orb) orb.setAttribute('fill', '#B85D3B');
-                if (stars) stars.setAttribute('opacity', '0.2');
-            } else {
-                wrapper.style.background = 'linear-gradient(180deg, #DCE4EE 0%, #E7ECF2 66%, #CEDCE3 100%)';
-                if (orb) orb.setAttribute('fill', '#FAF8F5');
-                if (stars) stars.setAttribute('opacity', '0.85');
-            }
         }
 
         function selectSketchLandmark(idx) {
             const item = sketchLandmarks[idx];
             if (!item) return;
             activeSketchLandmarkIdx = idx;
+
             const badgeEl = document.getElementById('sketchSelectedBadge');
             const titleEl = document.getElementById('sketchSelectedTitle');
             const descEl = document.getElementById('sketchSelectedDesc');
-            if (badgeEl) {
-                badgeEl.textContent = item.badge;
-                badgeEl.className = item.badge.includes('Beykoz')
-                    ? 'px-3 py-1 rounded-full bg-iznik text-white text-xs font-bold shrink-0'
-                    : 'px-3 py-1 rounded-full bg-bosphorus text-gold text-xs font-bold shrink-0';
-            }
+
+            if (badgeEl) badgeEl.textContent = item.badge;
             if (titleEl) titleEl.textContent = item.title;
             if (descEl) descEl.textContent = item.desc;
             updateDynamicPencilBackground(item.title);
@@ -2791,6 +3030,7 @@
             renderNeighborhoodPills();
             updateCategoryCounts();
             renderVenues();
+            resolveDirectWikimediaUrls();
             updateDynamicPencilBackground();
             renderFeaturedReels();
         });
