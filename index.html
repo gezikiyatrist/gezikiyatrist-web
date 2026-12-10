@@ -265,12 +265,6 @@
                     <span class="hidden md:inline">Rotam</span>
                     <span id="routeCountBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-gold/25 text-bosphorus font-bold">0</span>
                 </button>
-
-                <!-- Ücretsiz Üye Ol (yakında) Butonu -->
-                <button type="button" id="authHeaderBtn" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-bosphorus text-white text-xs sm:text-sm font-semibold hover:bg-bosphorus/90 transition-all shadow-sm">
-                    <span class="text-gold">✦</span>
-                    <span id="authHeaderText">Ücretsiz Üye Ol <span class="text-[11px] font-medium text-gold/90">(yakında)</span></span>
-                </button>
             </div>
         </div>
     </header>
@@ -642,25 +636,49 @@
 
             <!-- MEKAN FİLTRELEME VE ARAMA KONTROL PANELİ -->
             <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-white/95 rounded-3xl border border-stone p-4 sm:p-6 shadow-editorial space-y-4">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                        <!-- Semt Filtreleri -->
+                <div class="bg-white/95 rounded-3xl border border-stone p-4 sm:p-6 shadow-editorial space-y-5">
+                    <!-- 1. BÖLÜM: İLÇE (ÜSKÜDAR / BEYKOZ GENEL) VE YOĞUN SEMTLER KATEGORİSİ -->
+                    <div class="space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-bosphorus/70 flex items-center gap-1.5">
+                                <span>📍</span>
+                                <span>Yaka, İlçe Genel & Yoğun Semtler</span>
+                            </span>
+                            <span id="activeRegionBadge" class="text-[11px] font-semibold text-iznik">Tüm Boğaz Hattı (Üsküdar & Beykoz)</span>
+                        </div>
+
+                        <!-- Ana İlçe Seçimi -->
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="setDistrict('Tümü')" data-district="Tümü" class="district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-bosphorus text-white">
                                 Tümü (62)
                             </button>
                             <button type="button" onclick="setDistrict('Üsküdar')" data-district="Üsküdar" class="district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60">
-                                Üsküdar (33)
+                                Üsküdar Genel (33)
                             </button>
                             <button type="button" onclick="setDistrict('Beykoz')" data-district="Beykoz" class="district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60">
-                                Beykoz (29)
+                                Beykoz Genel (29)
                             </button>
                         </div>
 
-                        <!-- Kategori Filtreleri -->
-                        <div class="flex flex-wrap items-center gap-1.5">
+                        <!-- Yoğun Semtler Alt Şeridi -->
+                        <div class="p-3 rounded-2xl bg-cream/80 border border-stone/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold text-bosphorus/65">Yoğun Semtler:</span>
+                                <span class="text-[11px] text-bosphorus/50">Semte göre doğrudan filtreleyin</span>
+                            </div>
+                            <div id="neighborhoodFiltersContainer" class="flex flex-wrap items-center gap-1.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2. BÖLÜM: MEKAN KATEGORİLERİ -->
+                    <div class="space-y-2.5 pt-3 border-t border-stone/70">
+                        <span class="text-xs font-bold uppercase tracking-wider text-bosphorus/70 flex items-center gap-1.5">
+                            <span>🏛️</span>
+                            <span>Mekan Kategorileri</span>
+                        </span>
+                        <div id="categoryFiltersContainer" class="flex flex-wrap items-center gap-1.5">
                             <button type="button" onclick="setCategory('Tümü')" data-category="Tümü" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-gold text-bosphorus">
-                                Tüm Kategoriler
+                                Tüm Kategoriler (62)
                             </button>
                             <button type="button" onclick="setCategory('Saray, Kasır & Kale')" data-category="Saray, Kasır & Kale" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60">
                                 🏰 Saray, Kasır & Kale
@@ -683,8 +701,8 @@
                         </div>
                     </div>
 
-                    <!-- Özellik Etiketleri ve Arama -->
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-stone/70">
+                    <!-- 3. BÖLÜM: ÖZELLİK ETİKETLERİ VE ARAMA -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-stone/70">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="text-xs font-semibold text-bosphorus/60 mr-1">Özellikler:</span>
                             <button type="button" onclick="toggleTagFilter('Boğaz Manzaralı')" data-tag="Boğaz Manzaralı" class="tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-stone bg-cream text-bosphorus hover:bg-stone/50 transition-all">
@@ -711,7 +729,7 @@
 
                     <!-- Arama Kutusu -->
                     <div class="relative pt-1">
-                        <input type="text" id="searchInput" oninput="handleSearchInput()" placeholder="Mekan adı, mahalle, hamam, kasır, cami, türbe, kale, müze veya park ara..." class="w-full px-4 py-3 bg-cream rounded-2xl text-sm text-bosphorus placeholder:text-bosphorus/45 focus:outline-none focus:ring-2 focus:ring-gold/50 border border-stone">
+                        <input type="text" id="searchInput" oninput="handleSearchInput()" placeholder="Mekan adı, semt (Çengelköy, Beylerbeyi, Kuzguncuk, Kanlıca...), cami, kasır, kale veya park ara..." class="w-full px-4 py-3 bg-cream rounded-2xl text-sm text-bosphorus placeholder:text-bosphorus/45 focus:outline-none focus:ring-2 focus:ring-gold/50 border border-stone">
                     </div>
                 </div>
 
@@ -920,13 +938,13 @@
                     <h4 class="font-editorial text-base font-bold text-gold">Bilgilendirme</h4>
                     <ul class="space-y-2 text-xs sm:text-sm text-cream/75">
                         <li>
+                <!-- Sütun 3: Yasal & Rehber -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-editorial text-base font-bold text-gold">Bilgilendirme</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-cream/75">
+                        <li>
                             <button type="button" onclick="openKvkkModal()" class="hover:text-gold transition-colors text-left">
                                 KVKK Aydınlatma Metni
-                            </button>
-                        </li>
-                        <li>
-                            <button type="button" onclick="openAuthModal()" class="hover:text-gold transition-colors text-left">
-                                Ücretsiz Üye Ol <span class="text-xs text-gold/80">(yakında)</span>
                             </button>
                         </li>
                         <li>
@@ -1047,40 +1065,7 @@
         </div>
     </div>
 
-    <!-- 8. ÜCRETSİZ ÜYE OL (YAKINDA) BİLGİLENDİRME MODALI -->
-    <div id="authModal" onclick="if(event.target===this)closeAuthModal()" class="hidden fixed inset-0 z-50 bg-bosphorus/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full border border-stone p-6 sm:p-8 shadow-2xl space-y-5">
-            <div class="flex items-center justify-between">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-gold">gezikiyatrist Topluluğu</span>
-                    <h3 class="font-editorial text-2xl font-bold text-bosphorus">Ücretsiz Üye Ol <span class="text-sm font-sans font-semibold text-iznik">(yakında)</span></h3>
-                </div>
-                <button type="button" onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-cream text-bosphorus font-bold">✕</button>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-cream border border-gold/40 space-y-2.5">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-bosphorus text-gold text-[11px] font-bold">
-                    <span>✦</span>
-                    <span>Çok Yakında Aktif</span>
-                </div>
-                <p class="text-xs sm:text-sm text-bosphorus/80 leading-relaxed">
-                    Ücretsiz üyelik sistemi çok yakında hizmete açılacaktır. Şu an herhangi bir üyelik gerekmeden <strong>62 tarihi ve kültürel durağı</strong> inceleyebilir, üst menüdeki <strong>Rotam</strong> bölümünden kişisel gezi rotanızı oluşturup indirebilirsiniz.
-                </p>
-            </div>
-
-            <div class="space-y-2.5 pt-1">
-                <a href="https://www.instagram.com/gezikiyatrist/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-bosphorus text-gold font-bold text-xs sm:text-sm hover:bg-bosphorus/90 transition-all">
-                    <span>📸 @gezikiyatrist Instagram’dan Takip Et</span>
-                    <span>↗</span>
-                </a>
-                <button type="button" onclick="closeAuthModal()" class="w-full py-2.5 rounded-2xl bg-cream border border-stone text-bosphorus text-xs font-bold hover:border-gold transition-colors">
-                    Keşfetmeye Devam Et
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 9. KVKK AYDINLATMA METNİ MODALI -->
+    <!-- 8. KVKK AYDINLATMA METNİ MODALI -->
     <div id="kvkkModal" onclick="if(event.target===this)closeKvkkModal()" class="hidden fixed inset-0 z-50 bg-bosphorus/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full max-h-[80vh] overflow-y-auto border border-stone p-6 sm:p-7 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-stone pb-3">
@@ -1103,7 +1088,7 @@
     <!-- JAVASCRIPT UYGULAMA MANTIĞI -->
     <script>
         // =========================================================================
-        // 1. SABİT TAKİPÇİ MONİTÖRÜ (API BAĞLANTISINA KADAR 6.234)
+        // 1. SABİT TAKİPÇİ MONİTÖRÜ (@gezikiyatrist = 6.234)
         // =========================================================================
         const FIXED_FOLLOWER_COUNT = '6.234';
 
@@ -1114,735 +1099,7 @@
         }
 
         // =========================================================================
-        // 2. ÜSKÜDAR (33) VE BEYKOZ (29) TOPLAM 62 TARİHİ & KÜLTÜREL DURAK
-        //    (Doğrulanmış Wikimedia Commons Special:FilePath Görselleri)
-        // =========================================================================
-        const wmImg = (fileName) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}?width=800`;
-
-        const venuesData = [
-            // --- ÜSKÜDAR (33 DURAK) ---
-            {
-                id: 1,
-                name: 'Kız Kulesi',
-                district: 'Üsküdar',
-                neighborhood: 'Salacak Açıkları',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan'],
-                image: wmImg("Maiden's_Tower_in_Istanbul.jpg"),
-                desc: 'Antik Çağ’dan Osmanlı’ya 2500 yıllık tarihiyle İstanbul Boğazı’nın güney girişindeki kayalık adacık üzerinde yükselen efsanevi kule.',
-                tip: 'Gün batımından 45 dakika önce Salacak sahilinden kalkan teknelerle geçerek Tarihi Yarımada siluetini izleyebilirsiniz.'
-            },
-            {
-                id: 2,
-                name: 'Mihrimah Sultan Camii (İskele)',
-                district: 'Üsküdar',
-                neighborhood: 'Üsküdar Meydanı',
-                category: 'Cami & Türbe',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Mihrimah_Sultan_Mosque.jpg'),
-                desc: 'Mimar Sinan’ın Kanuni Sultan Süleyman’ın kızı Mihrimah Sultan adına 1548 yılında inşa ettiği, yarım kubbeleriyle Boğaz’a bakan başyapıt külliye.',
-                tip: 'Son cemaat yerindeki çift revaklı mimariyi ve şadırvan avlusundaki taş işçiliğini yakından inceleyin.'
-            },
-            {
-                id: 3,
-                name: 'Şemsi Paşa Camii (Kuşkonmaz)',
-                district: 'Üsküdar',
-                neighborhood: 'Üsküdar Sahil',
-                category: 'Cami & Türbe',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Şemsi_Pasha_Mosque,_Üsküdar-2.jpg'),
-                desc: '1580 yılında Mimar Sinan tarafından rüzgar akımları hesaplanarak inşa edilen, üzerine kuşların konmadığı rivayet edilen zarif sahil külliyesi.',
-                tip: 'Kütüphane penceresinden Boğaz dalgalarının sesini dinlemek Üsküdar’ın en huzurlu anıdır.'
-            },
-            {
-                id: 4,
-                name: 'Yeni Valide Camii ve Külliyesi',
-                district: 'Üsküdar',
-                neighborhood: 'Üsküdar Merkez',
-                category: 'Cami & Türbe',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Yeni_Valide_Mosque-2.jpg'),
-                desc: 'Sultan III. Ahmed tarafından annesi Emetullah Râbia Gülnûş Sultan adına 1708–1710 yılları arasında yaptırılan Lale Devri öncesi zarif külliye.',
-                tip: 'Avlu köşesindeki kafesli açık türbeyi ve kuş evlerini mutlaka görün.'
-            },
-            {
-                id: 5,
-                name: 'III. Ahmed Çeşmesi',
-                district: 'Üsküdar',
-                neighborhood: 'Üsküdar İskele Meydanı',
-                category: 'Müze & Kültür',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Fountain_of_Ahmed_III_(Üsküdar,_İstanbul).jpg'),
-                desc: '1728 yılında Lale Devri’nin estetik anlayışıyla mermer üzerine kabartma çiçek motifleri ve kasidelerle süslenmiş meydan çeşmesi.',
-                tip: 'Dört cephesindeki Nedim ve Şakir beyitlerini inceleyerek Lale Devri taş oymacılığını keşfedin.'
-            },
-            {
-                id: 6,
-                name: 'Çinili Hamam (Tarihi Üsküdar)',
-                district: 'Üsküdar',
-                neighborhood: 'Valide-i Atik',
-                category: 'Tarihi Hamam',
-                tags: ['Tarihi Mekan'],
-                image: wmImg('Atik_Valide_Camii.jpg'),
-                desc: 'Kösem Sultan tarafından 1640 yılında Çinili Külliye ile birlikte yaptırılan, kubbe ve duvarlarındaki İznik çinileriyle ünlü tarihi Osmanlı hamamı.',
-                tip: 'Hamam ziyaretinin ardından hemen bitişikteki Çinili Camii’nin mavi-beyaz İznik çinilerini ziyaret edin.'
-            },
-            {
-                id: 7,
-                name: 'Atik Valide Külliyesi ve Şifahanesi',
-                district: 'Üsküdar',
-                neighborhood: 'Toptaşı / Valide-i Atik',
-                category: 'Cami & Türbe',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Atik_Valide_Camii.jpg'),
-                desc: 'Mimar Sinan’ın ustalık döneminin son büyük külliyesi. Cami, medrese, tekke, darüşşifa, kervansaray ve hamamdan oluşan dev kompleks.',
-                tip: 'Asırlık çınarların gölgesindeki avluda Mimar Sinan’ın mekan akustiğini deneyimleyin.'
-            },
-            {
-                id: 8,
-                name: 'Büyük Çamlıca Camii',
-                district: 'Üsküdar',
-                neighborhood: 'Çamlıca Tepesi',
-                category: 'Cami & Türbe',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş'],
-                image: wmImg('Büyük_Çamlıca_Camii.jpg'),
-                desc: 'Cumhuriyet tarihinin en büyük cami külliyesi. 6 minaresi, 72 metre yüksekliğindeki ana kubbesi, İslam Medeniyetleri Müzesi ve Boğaz seyir teraslarıyla öne çıkar.',
-                tip: 'Cami bünyesindeki İslam Medeniyetleri Müzesi’ni ve dış avlu Boğaz seyir balkonunu mutlaka gezin.'
-            },
-            {
-                id: 9,
-                name: 'Çamlıca Kulesi',
-                district: 'Üsküdar',
-                neighborhood: 'Küçük Çamlıca',
-                category: 'Müze & Kültür',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı'],
-                image: wmImg('Çamlıca_Tower.jpg'),
-                desc: '369 metre yüksekliğiyle Avrupa’nın en yüksek yapılarından biri olan, lale formundan esinlenen mimarisiyle 360 derece İstanbul panoraması sunan seyir kulesi.',
-                tip: 'Açık havalarda Adalar’dan Yavuz Sultan Selim Köprüsü’ne kadar tüm Boğaz hattı tek karede görünür.'
-            },
-            {
-                id: 10,
-                name: 'Beylerbeyi Sarayı',
-                district: 'Üsküdar',
-                neighborhood: 'Beylerbeyi',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Beylerbeyi_Palace.jpg'),
-                desc: 'Sultan Abdülaziz tarafından 1861–1865 yıllarında Sarkis Balyan’a yaptırılan, Doğu ve Batı mimarisini birleştiren yazlık sultan sarayı.',
-                tip: 'Sarayın içindeki havuzlu salon ve deniz köşkleri 19. yüzyıl Boğaz saray mimarisinin zirvesidir.'
-            },
-            {
-                id: 11,
-                name: 'Beylerbeyi Hamid-i Evvel Camii',
-                district: 'Üsküdar',
-                neighborhood: 'Beylerbeyi İskele',
-                category: 'Cami & Türbe',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Beylerbeyi_Palast_Istanbul.jpg'),
-                desc: '1778 yılında Sultan I. Abdülhamid tarafından annesi Rabia Şermi Sultan anısına Boğaz kıyısına sıfır konumda yaptırılan barok üsluplu cami.',
-                tip: 'Cami avlusundan 15 Temmuz Şehitler Köprüsü’nün en etkileyici alt açı fotoğraflarını çekebilirsiniz.'
-            },
-            {
-                id: 12,
-                name: 'Kuzguncuk Tarihi Evleri & Bostanı',
-                district: 'Üsküdar',
-                neighborhood: 'Kuzguncuk',
-                category: 'Müze & Kültür',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Kuzguncuk.jpg'),
-                desc: 'Cami, kilise ve sinagogun yan yana yaşadığı hoşgörü mahallesi; rengarenk cumbalı ahşap konakları ve 700 yıllık Kuzguncuk Bostanı ile ünlüdür.',
-                tip: 'İcadiye Caddesi’nde yürüyüş yaptıktan sonra Kuzguncuk Bostanı’nın ahşap seyir basamaklarında dinlenin.'
-            },
-            {
-                id: 13,
-                name: 'Fethi Paşa Korusu',
-                district: 'Üsküdar',
-                neighborhood: 'Kuzguncuk / Sultantepe',
-                category: 'Park, Koru & Doğa',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş'],
-                image: wmImg('İSTANBUL_KUZGUNCUK.jpg'),
-                desc: 'Osmanlı devlet adamı Fethi Ahmed Paşa’nın adını taşıyan, asırlık ağaçları ve Boğaz köprüsüne hakim teraslarıyla ünlü yeşil vaha.',
-                tip: 'Sabah erken saatlerde koru içindeki şelale yolundan Boğaz terasına doğru yürüyün.'
-            },
-            {
-                id: 14,
-                name: 'Nakkaştepe Millet Bahçesi',
-                district: 'Üsküdar',
-                neighborhood: 'Nakkaştepe',
-                category: 'Park, Koru & Doğa',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş'],
-                image: wmImg('Beylerbeyi_Palace.jpg'),
-                desc: '15 Temmuz Şehitler Köprüsü’nü tam cepheden gören ahşap seyir terasları, yürüyüş parkurları ve doğa alanlarıyla Boğaz’ın en popüler seyir noktası.',
-                tip: 'Gün batımında köprü ışıklarının yanışını izlemek için en ideal panoramik noktadır.'
-            },
-            {
-                id: 15,
-                name: 'Adile Sultan Kasrı (Hababam Sınıfı Müzesi)',
-                district: 'Üsküdar',
-                neighborhood: 'Validebağ Korusu',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Tarihi Mekan'],
-                image: wmImg('Adile_Sultan_Kasrı_20231020.jpg'),
-                desc: 'Sultan Abdülaziz tarafından kız kardeşi Adile Sultan için 1853’te yaptırılan, Türk sinemasının efsanesi Hababam Sınıfı’na ev sahipliği yapan tarihi kasır.',
-                tip: 'Kasrın içindeki Hababam Sınıfı Müzesi odasını gezdikten sonra Validebağ Korusu’nda yürüyüş yapın.'
-            },
-            {
-                id: 16,
-                name: 'Validebağ Korusu',
-                district: 'Üsküdar',
-                neighborhood: 'Altunizade / Koşuyolu',
-                category: 'Park, Koru & Doğa',
-                tags: ['Ücretsiz Giriş'],
-                image: wmImg('Adile_Sultan_Kasrı_20231020.jpg'),
-                desc: 'Anadolu Yakası’nın ikinci büyük yeşil alanı olan, yüzlerce kuş türüne ve anıt ağaçlara ev sahipliği yapan 1. derece doğal sit alanı.',
-                tip: 'Koru içindeki Abdülaziz Av Köşkü’nü ve tarihi güvercinliği rotanıza ekleyin.'
-            },
-            {
-                id: 17,
-                name: 'Aziz Mahmud Hüdayi Külliyesi ve Türbesi',
-                district: 'Üsküdar',
-                neighborhood: 'Aziz Mahmud Hüdayi',
-                category: 'Cami & Türbe',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Atik_Valide_Camii.jpg'),
-                desc: '17. yüzyılın büyük mutasavvıfı Aziz Mahmud Hüdayi tarafından kurulan, Üsküdar’ın manevi merkezlerinden biri olan tarihi külliye.',
-                tip: 'Hüdayi Yokuşu’ndan çıkarken tarihi Osmanlı çeşmeleri ve ahşap konakları görebilirsiniz.'
-            },
-            {
-                id: 18,
-                name: 'Nevmekân Sahil',
-                district: 'Üsküdar',
-                neighborhood: 'Üsküdar Sahil',
-                category: 'Kafe & Restoran',
-                tags: ['Boğaz Manzaralı', 'Ücretsiz Giriş'],
-                image: wmImg('Mihrimah_Sultan_Mosque.jpg'),
-                desc: 'Dev cam kubbesi, zengin kütüphanesi, sergi salonu ve Boğaz manzaralı kafeteryasıyla Üsküdar sahilinin en sevilen kültür ve buluşma mekanı.',
-                tip: 'Kitap okuma salonunun kubbe altı ışık oyunlarını ve sergi galerisini mutlaka görün.'
-            },
-            {
-                id: 19,
-                name: 'Nevmekân Bağlarbaşı',
-                district: 'Üsküdar',
-                neighborhood: 'Bağlarbaşı',
-                category: 'Kafe & Restoran',
-                tags: ['Tarihi Mekan'],
-                image: wmImg('Yeni_Valide_Mosque-2.jpg'),
-                desc: 'Tarihi tramvay hangarı dokusunun kültür, kütüphane ve kafe konseptiyle yeniden hayat bulduğu sıcak atmosferli buluşma noktası.',
-                tip: 'Kış bahçesi bölümünde sakin bir çalışma ve kahve molası verebilirsiniz.'
-            },
-            {
-                id: 20,
-                name: 'Nevmekân Selimiye',
-                district: 'Üsküdar',
-                neighborhood: 'Selimiye',
-                category: 'Kafe & Restoran',
-                tags: ['Tarihi Mekan'],
-                image: wmImg('The_Selimiye_Barracks_(8425276098).jpg'),
-                desc: 'Tarihi Selimiye dokusu içinde yer alan, dingin avlusu ve seçkin menüsüyle öne çıkan kültür kafesi.',
-                tip: 'Selimiye Kışlası ve Selimiye Camii gezisi sonrasında dinlenmek için idealdir.'
-            },
-            {
-                id: 21,
-                name: 'Çengelköy Tarihi Çınaraltı',
-                district: 'Üsküdar',
-                neighborhood: 'Çengelköy Sahil',
-                category: 'Kafe & Restoran',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Çengelköy.JPG'),
-                desc: '800 yıllık anıt çınar ağacının gölgesinde, Boğaz dalgalarının kıyısında çay ve simit geleneğini yaşatan İstanbul klasiği.',
-                tip: 'Dışarıdan kendi böreğinizi veya simidinizi getirip asırlık çınarın altında çay eşliğinde keyif yapabilirsiniz.'
-            },
-            {
-                id: 22,
-                name: 'Kuleli Askeri Lisesi Binası (Boğaz Cephesi)',
-                district: 'Üsküdar',
-                neighborhood: 'Çengelköy / Kuleli',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Çengelköy_Mh.,_Kuleli_Caddesi_No-16,_34680_Üsküdar-İstanbul,_Turkey_-_panoramio.jpg'),
-                desc: 'İkiz kuleleri ve 19. yüzyıl neoklasik Boğaz cephesiyle Çengelköy–Vaniköy hattının en görkemli simge yapılarından biri.',
-                tip: 'Kuleli sahil yürüyüş yolundan yapının ikiz kule siluetini ve Boğaz akıntısını izleyin.'
-            },
-            {
-                id: 23,
-                name: 'Vaniköy Camii ve Sahili',
-                district: 'Üsküdar',
-                neighborhood: 'Vaniköy',
-                category: 'Cami & Türbe',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Şemsi_Pasha_Mosque,_Üsküdar-2.jpg'),
-                desc: '1665 yılında Vani Mehmed Efendi tarafından yaptırılan ve aslına uygun şekilde ihya edilen ahşap Boğaz yalı camii.',
-                tip: 'Boğaz’ın en dar ve en dingin kıvrımlarından biri olan Vaniköy iskelesinde gün batımını izleyin.'
-            },
-            {
-                id: 24,
-                name: 'Kandilli Rasathanesi ve Sahili',
-                district: 'Üsküdar',
-                neighborhood: 'Kandilli',
-                category: 'Müze & Kültür',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Çengelköy_Mh.,_Kuleli_Caddesi_No-16,_34680_Üsküdar-İstanbul,_Turkey_-_panoramio.jpg'),
-                desc: '1868 yılında Rasathane-i Amire olarak kurulan köklü bilim kurumu ve tarihi yalılarıyla ünlü Kandilli burnu.',
-                tip: 'Kandilli İskelesi çevresindeki tarihi Edib Efendi Yalısı ve Kıbrıslı Yalısı siluetini keşfedin.'
-            },
-            {
-                id: 25,
-                name: 'Tarihi Şifa Hamamı (Üsküdar)',
-                district: 'Üsküdar',
-                neighborhood: 'Ahmediye',
-                category: 'Tarihi Hamam',
-                tags: ['Tarihi Mekan'],
-                image: wmImg('Yeni_Valide_Mosque-2.jpg'),
-                desc: 'Klasik Osmanlı taş ve kubbe mimarisini günümüze taşıyan, geleneksel Türk hamamı kültürünü yaşatan tarihi yapı.',
-                tip: 'Ahmediye Külliyesi’nin zarif Lale Devri sebiliyle birlikte gezebilirsiniz.'
-            },
-            {
-                id: 26,
-                name: 'Mihrimah Sultan Hamamı',
-                district: 'Üsküdar',
-                neighborhood: 'Üsküdar Çarşı',
-                category: 'Tarihi Hamam',
-                tags: ['Tarihi Mekan'],
-                image: wmImg('Mihrimah_Sultan_Mosque.jpg'),
-                desc: 'Mimar Sinan’ın İskele Külliyesi’nin parçası olarak tasarladığı, aydınlık kubbe gözleri ve mermer kurnalarıyla dikkat çeken tarihi hamam.',
-                tip: 'Üsküdar tarihi çarşısı içindeki baharatçılar ve sahaflarla aynı rotada yer alır.'
-            },
-            {
-                id: 27,
-                name: 'Büyük Selimiye Camii ve Kışlası',
-                district: 'Üsküdar',
-                neighborhood: 'Selimiye',
-                category: 'Cami & Türbe',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('The_Selimiye_Barracks_(8425276098).jpg'),
-                desc: 'Sultan III. Selim tarafından Nizam-ı Cedid ordusu için 1805’te yaptırılan, dev avlulu Selimiye Kışlası ve zarif Selimiye Camii.',
-                tip: 'Cami içindeki hünkar mahfili ve taş oyma minber detaylarını yakından inceleyin.'
-            },
-            {
-                id: 28,
-                name: 'Uçurtma Müzesi (Mehmet Naci Aköz)',
-                district: 'Üsküdar',
-                neighborhood: 'Aziz Mahmud Hüdayi',
-                category: 'Müze & Kültür',
-                tags: ['Ücretsiz Giriş'],
-                image: wmImg('Kuzguncuk.jpg'),
-                desc: 'Türkiye’nin ilk ve tek uçurtma müzesi. 6 kıtadan ve 39 ülkeden toplanmış 3.000’e yakın el yapımı uçurtma koleksiyonuna ev sahipliği yapar.',
-                tip: 'Özellikle çocuklu aileler için uçurtma yapım atölyeleri harika bir deneyim sunar.'
-            },
-            {
-                id: 29,
-                name: 'Karacaahmet Sultan Türbesi ve Mezarlığı',
-                district: 'Üsküdar',
-                neighborhood: 'Karacaahmet',
-                category: 'Cami & Türbe',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Atik_Valide_Camii.jpg'),
-                desc: '700 yılı aşkın geçmişiyle Türkiye’nin en büyük ve en eski tarihi mezarlığı; açık hava hat ve mezar taşı sanatı müzesi niteliğindedir.',
-                tip: 'Selvi ağaçları arasındaki Osmanlı dönemi kavuklu ve fesli mezar taşı kitabeleri eşsiz bir tarih belgesidir.'
-            },
-            {
-                id: 30,
-                name: 'Rum Mehmed Paşa Camii',
-                district: 'Üsküdar',
-                neighborhood: 'Doğancılar / Salacak',
-                category: 'Cami & Türbe',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Şemsi_Pasha_Mosque,_Üsküdar-2.jpg'),
-                desc: '1471 yılında Fatih Sultan Mehmed’in veziriazamlarından Rum Mehmed Paşa tarafından yaptırılan, Üsküdar’ın en eski Osmanlı camilerinden biri.',
-                tip: 'Bizans ve erken dönem Osmanlı tuğla-taş almaşık duvar örgüsünü yakından görebilirsiniz.'
-            },
-            {
-                id: 31,
-                name: 'Salacak Sahil Yolu & Gün Batımı Terası',
-                district: 'Üsküdar',
-                neighborhood: 'Salacak',
-                category: 'Park, Koru & Doğa',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş'],
-                image: wmImg("Maiden's_Tower_in_Istanbul.jpg"),
-                desc: 'Kız Kulesi, Topkapı Sarayı, Ayasofya ve Sultanahmet siluetini aynı kadrajda sunan İstanbul’un en ikonik sahil yürüyüş hattı.',
-                tip: 'Gün batımında kızıl gökyüzü altında Kız Kulesi siluetini izlemek için en sevilen noktadır.'
-            },
-            {
-                id: 32,
-                name: 'Ayazma Camii',
-                district: 'Üsküdar',
-                neighborhood: 'Salacak / Ayazma',
-                category: 'Cami & Türbe',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Yeni_Valide_Mosque-2.jpg'),
-                desc: 'Sultan III. Mustafa tarafından 1760 yılında yaptırılan, Osmanlı Barok mimarisinin zarif kuş evleri ve mermer basamaklarıyla ünlü eseri.',
-                tip: 'Dış cephesindeki saray biçimli taş kuş evleri Osmanlı merhamet estetiğinin simgesidir.'
-            },
-            {
-                id: 33,
-                name: 'Harem – Salacak Tarihi Yalılar Hattı',
-                district: 'Üsküdar',
-                neighborhood: 'Harem / Salacak',
-                category: 'Kafe & Restoran',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı'],
-                image: wmImg('Fountain_of_Ahmed_III_(Üsküdar,_İstanbul).jpg'),
-                desc: 'Boğaz’ın güney girişinde Tarihi Yarımada’ya karşı konumlanan sahil kafeleri ve seyir noktalarıyla keyifli dinlenme hattı.',
-                tip: 'Akşam ışıklarında Tarihi Yarımada manzarası eşliğinde Boğaz havası alabilirsiniz.'
-            },
-
-            // --- BEYKOZ (29 DURAK) ---
-            {
-                id: 34,
-                name: 'Küçüksu Kasrı',
-                district: 'Beykoz',
-                neighborhood: 'Göksu / Küçüksu',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Küçüksu_Palace.jpg'),
-                desc: 'Sultan Abdülmecid tarafından 1857 yılında Nigoğos Balyan’a yaptırılan, dantel gibi kabartmalı mermer cephesiyle göz kamaştıran biniş kasrı.',
-                tip: 'Deniz cephesindeki barok mermer kabartmaları ve iç mekandaki İtalyan mermeri şömineleri mutlaka inceleyin.'
-            },
-            {
-                id: 35,
-                name: 'Anadolu Hisarı (Güzelce Hisar)',
-                district: 'Beykoz',
-                neighborhood: 'Anadolu Hisarı',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Anadoluhisarı.JPG'),
-                desc: '1395 yılında Yıldırım Bayezid tarafından İstanbul’un fethi hazırlıkları kapsamında Boğaz’ın en dar noktasına inşa ettirilen tarihi kale.',
-                tip: 'Restorasyon sonrası açılan sur yürüyüş yolundan Rumeli Hisarı’na karşı Boğaz’ın en dar geçidini izleyin.'
-            },
-            {
-                id: 36,
-                name: 'Hidiv Kasrı ve Çubuklu Korusu',
-                district: 'Beykoz',
-                neighborhood: 'Çubuklu',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan'],
-                image: wmImg('Khedive_Palace.jpg'),
-                desc: '1907 yılında Mısır Hidivi II. Abbas Hilmi Paşa tarafından Art Nouveau üslubunda yaptırılan, yüksek seyir kulesi ve gül bahçeleriyle ünlü kasır.',
-                tip: 'Lale mevsiminde (Nisan) Çubuklu Korusu rengarenk lale bahçelerine dönüşür.'
-            },
-            {
-                id: 37,
-                name: 'Yoros Kalesi',
-                district: 'Beykoz',
-                neighborhood: 'Anadolu Kavağı',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Yoros_Kalesi_-_Yoros_Castle_-_panoramio_(1).jpg'),
-                desc: 'Boğaz’ın Karadeniz’e açıldığı noktada Doğu Roma ve Ceneviz dönemlerinden kalan, Yavuz Sultan Selim Köprüsü’ne hakim görkemli kale.',
-                tip: 'Kale surlarının önündeki çay bahçesinde Karadeniz ile Boğaz’ın birleştiği ufku izleyin.'
-            },
-            {
-                id: 38,
-                name: 'Hz. Yuşa Tepesi ve Türbesi',
-                district: 'Beykoz',
-                neighborhood: 'Anadolu Kavağı',
-                category: 'Cami & Türbe',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Yoros_Kalesi_-_Yoros_Castle_-_panoramio_(1).jpg'),
-                desc: 'Deniz seviyesinden 201 metre yükseklikte yer alan, İstanbul’un en önemli manevi ziyaret noktalarından biri ve panoramik Boğaz tepesi.',
-                tip: 'Anadolu Kavağı ve Yoros Kalesi rotasıyla aynı gün kolayca ziyaret edilebilir.'
-            },
-            {
-                id: 39,
-                name: 'Beykoz Mecidiye Kasrı',
-                district: 'Beykoz',
-                neighborhood: 'Yalıköy / Hünkar İskelesi',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Beykoz_Mecidiye_Pavilion.jpg'),
-                desc: '1845 yılında Mısır Valisi Kavalalı Mehmed Ali Paşa tarafından Sultan Abdülmecid’e hediye olarak yaptırılan somaki mermerli görkemli kasır.',
-                tip: 'Denize inen mermer terasları ve koru içindeki selsebil çeşmeleri mutlaka görülmelidir.'
-            },
-            {
-                id: 40,
-                name: 'Kanlıca Sahili & Tarihi Yoğurtçular',
-                district: 'Beykoz',
-                neighborhood: 'Kanlıca',
-                category: 'Kafe & Restoran',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan'],
-                image: wmImg('Kanlica.JPG'),
-                desc: 'Asırlık pudra şekerli Kanlıca yoğurdu geleneği, İskender Paşa Camii ve Boğaz yalılarıyla ünlü huzurlu Boğaz köyü.',
-                tip: 'İskele meydanındaki tarihi çınarların altında pudra şekerli Kanlıca yoğurdu yemeden dönmeyin.'
-            },
-            {
-                id: 41,
-                name: 'Mihrabat Korusu',
-                district: 'Beykoz',
-                neighborhood: 'Kanlıca',
-                category: 'Park, Koru & Doğa',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı'],
-                image: wmImg('A_yalı_in_Kanlıca_on_the_Bosphorus,_Turkey_(cropped).jpg'),
-                desc: 'Fatih Sultan Mehmed Köprüsü, Ortaköy ve İstinye koyunu tepeden gören, fıstık çamlarıyla kaplı romantik Boğaz korusu.',
-                tip: 'Yürüyüş parkurunun sonundaki seyir terasından iki köprüyü birden görebilirsiniz.'
-            },
-            {
-                id: 42,
-                name: 'Otağtepe Fatih Korusu Tema Vehbi Koç Doğa Kültür Merkezi',
-                district: 'Beykoz',
-                neighborhood: 'Kavacık',
-                category: 'Park, Koru & Doğa',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş'],
-                image: wmImg('A_yalı_in_Kanlıca_on_the_Bosphorus,_Turkey_(cropped).jpg'),
-                desc: 'Fatih Sultan Mehmed Köprüsü’nün hemen yanında yer alan, endemik bitki koleksiyonu ve nefes kesen Boğaz panoramasıyla ünlü botanik parkı.',
-                tip: 'İstanbul’da Boğaz köprüsüne en yakın ve en etkileyici panoramik fotoğraf noktalarından biridir.'
-            },
-            {
-                id: 43,
-                name: 'Beykoz Cam ve Billur Müzesi',
-                district: 'Beykoz',
-                neighborhood: 'Merkez / Abraham Paşa',
-                category: 'Müze & Kültür',
-                tags: ['Tarihi Mekan'],
-                image: wmImg('Beykoz_Mecidiye_Pavilion.jpg'),
-                desc: 'Tarihi Abraham Paşa Korusu içindeki taş ahır binasında yer alan, Çeşm-i Bülbül ve Beykoz işi cam sanatının eşsiz örneklerini sergileyen müze.',
-                tip: '19. yüzyıl Çeşm-i Bülbül koleksiyonunu ve koru içindeki yapay mağara ile göletleri mutlaka gezin.'
-            },
-            {
-                id: 44,
-                name: 'Beykoz Kundura Kültür & Sanat Kompleksi',
-                district: 'Beykoz',
-                neighborhood: 'Yalıköy',
-                category: 'Müze & Kültür',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Beykoz_Mecidiye_Pavilion.jpg'),
-                desc: '1810’da kurulan tarihi Sümerbank Deri ve Kundura Fabrikası’nın endüstriyel mirasını koruyarak sinema, tiyatro ve sergi merkezine dönüştüren kültür alanı.',
-                tip: 'Kundura Hafıza sergisini ve sahil iskelesindeki açık hava etkinlik takvimini takip edin.'
-            },
-            {
-                id: 45,
-                name: 'Polonezköy Tabiat Parkı ve Zofia Rızı Anı Evi',
-                district: 'Beykoz',
-                neighborhood: 'Polonezköy (Adampol)',
-                category: 'Park, Koru & Doğa',
-                tags: ['Tarihi Mekan'],
-                image: wmImg('Polonezköy_nature_panorama.jpg'),
-                desc: '1842’de Polonyalı göçmenler tarafından kurulan, gür kayın ve meşe ormanları, ahşap kır evleri ve 5 km’lik yürüyüş parkuruyla ünlü doğa köyü.',
-                tip: 'Zofia Rızı Anı Evi’nde köyün 180 yıllık kuruluş hikayesini ve tarihi fotoğraflarını inceleyin.'
-            },
-            {
-                id: 46,
-                name: 'Göksu Deresi & Tarihi Sandallar',
-                district: 'Beykoz',
-                neighborhood: 'Anadolu Hisarı / Göksu',
-                category: 'Park, Koru & Doğa',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan'],
-                image: wmImg('Küçüksu_Palace.jpg'),
-                desc: 'Osmanlı’da "Tatlısu-yi Asya" olarak bilinen, sandallarla gezinti yapılan, su kuşları ve dere kenarı restoranlarıyla ünlü tarihi mesire alanı.',
-                tip: 'Küçüksu Kasrı ve Anadolu Hisarı gezisiyle birleştirerek dere kıyısında yürüyüş yapın.'
-            },
-            {
-                id: 47,
-                name: 'Riva Kalesi ve Koyu',
-                district: 'Beykoz',
-                neighborhood: 'Riva (Çayağzı)',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Anadolu_Deniz_Feneri_5-12-23.jpg'),
-                desc: 'Riva Deresi’nin Karadeniz’e döküldüğü kayalık burunda yer alan tarihi kıyı kalesi ve geniş kumsalı.',
-                tip: 'Kale burcundan Karadeniz dalgalarını ve Riva Deresi’nin denizle buluşmasını izleyin.'
-            },
-            {
-                id: 48,
-                name: 'Poyrazköy Limanı ve Kalesi',
-                district: 'Beykoz',
-                neighborhood: 'Poyrazköy',
-                category: 'Kafe & Restoran',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı'],
-                image: wmImg('Yoros_Kalesi_-_Yoros_Castle_-_panoramio_(1).jpg'),
-                desc: 'Yavuz Sultan Selim Köprüsü’nün Anadolu ayağının hemen dibinde yer alan şirin balıkçı köyü ve tarihi kıyı kalesi kalıntıları.',
-                tip: '3. Köprü’nün dev kulelerini en yakından görebileceğiniz balıkçı limanıdır.'
-            },
-            {
-                id: 49,
-                name: 'Anadolu Feneri ve Tarihi Deniz Feneri',
-                district: 'Beykoz',
-                neighborhood: 'Anadolu Feneri',
-                category: 'Müze & Kültür',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan'],
-                image: wmImg('Anadolu_Deniz_Feneri_5-12-23.jpg'),
-                desc: '1856 yılında Kırım Savaşı sırasında Fransız ve Osmanlı gemilerine yol göstermek için inşa edilen, Karadeniz girişindeki tarihi fener.',
-                tip: 'Fenerin hemen yanındaki tarihi ahşap cami ve falez manzaralı köy kahvesini ziyaret edin.'
-            },
-            {
-                id: 50,
-                name: 'Kılıç Ali Paşa Camii ve Tarihi Çeşmesi (Beykoz)',
-                district: 'Beykoz',
-                neighborhood: 'Beykoz Merkez',
-                category: 'Cami & Türbe',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Beykoz_Mecidiye_Pavilion.jpg'),
-                desc: 'Beykoz merkez çarşısında yer alan tarihi ibadethane ve önündeki 10 lüleli tarihi Onçeşmeler meydanı.',
-                tip: 'İshak Ağa Çeşmesi (Onçeşmeler) başından su içerek Beykoz çarşısını gezin.'
-            },
-            {
-                id: 51,
-                name: 'İshak Ağa Çeşmesi (Onçeşmeler)',
-                district: 'Beykoz',
-                neighborhood: 'Beykoz Merkez',
-                category: 'Müze & Kültür',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Beykoz_Mecidiye_Pavilion.jpg'),
-                desc: '1746 yılında Gümrük Emini İshak Ağa tarafından yaptırılan, 10 adet mermer oluğundan gürül gürül su akan Beykoz’un simge çeşmesi.',
-                tip: 'Beykoz’un yüzyıllardır buluşma noktası olan bu tarihi meydanda fotoğraf çekebilirsiniz.'
-            },
-            {
-                id: 52,
-                name: 'Paşabahçe Tarihi Cam Atölyeleri Hattı',
-                district: 'Beykoz',
-                neighborhood: 'Paşabahçe',
-                category: 'Müze & Kültür',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Khedive_Palace.jpg'),
-                desc: 'Türk cam sanayisinin doğduğu Paşabahçe sahil şeridi ve el yapımı cam sanatını yaşatan atölyeler bölgesi.',
-                tip: 'Paşabahçe sahil yürüyüş yolundan Beykoz koyunun sakin sularını izleyebilirsiniz.'
-            },
-            {
-                id: 53,
-                name: 'İskender Paşa Camii (Kanlıca)',
-                district: 'Beykoz',
-                neighborhood: 'Kanlıca Meydanı',
-                category: 'Cami & Türbe',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Kanlica.JPG'),
-                desc: '1559 yılında Mimar Sinan tarafından Gazi İskender Paşa adına inşa edilen, Kanlıca iskelesinin hemen karşısındaki tarihi cami.',
-                tip: 'Ahşap çatılı zarif Mimar Sinan eserini Kanlıca yoğurt molasıyla birleştirin.'
-            },
-            {
-                id: 54,
-                name: 'Akbaba Köyü ve Akbaba Sultan Türbesi',
-                district: 'Beykoz',
-                neighborhood: 'Akbaba',
-                category: 'Cami & Türbe',
-                tags: ['Tarihi Mekan', 'Ücretsiz Giriş'],
-                image: wmImg('Polonezköy_nature_panorama.jpg'),
-                desc: 'İstanbul’un fethine katılan Akbaba Mehmed Efendi’nin adını taşıyan, asırlık ceviz ağaçları ve köy kahvesiyle ünlü tarihi Beykoz köyü.',
-                tip: 'Doğal köy ürünleri ve sakin orman havası için hafta sonu sabahları idealdir.'
-            },
-            {
-                id: 55,
-                name: 'Kaymakdonduran Ormanı Mesire Alanı',
-                district: 'Beykoz',
-                neighborhood: 'Ortaçeşme / Tokatköy',
-                category: 'Park, Koru & Doğa',
-                tags: ['Ücretsiz Giriş'],
-                image: wmImg('Polonezköy_nature_panorama.jpg'),
-                desc: 'Adını buz gibi kaynak suyundan alan, kestane ve gürgen ağaçlarıyla çevrili köklü Beykoz orman dinlenme alanı.',
-                tip: 'Doğa yürüyüşü ve piknik için geniş gölgelik parkurlar sunar.'
-            },
-            {
-                id: 56,
-                name: 'Elmalı Bendi Tabiat Parkı',
-                district: 'Beykoz',
-                neighborhood: 'Elmalı',
-                category: 'Park, Koru & Doğa',
-                tags: ['Ücretsiz Giriş'],
-                image: wmImg('Polonezköy_nature_panorama.jpg'),
-                desc: '1893 yılında inşa edilen tarihi Elmalı Bendi göleti çevresinde yer alan, nilüfer çiçekleri ve kuş sesleriyle dolu huzurlu tabiat parkı.',
-                tip: 'Gölet kıyısındaki ahşap köprülerde sabah sisi eşliğinde doğa fotoğrafları çekebilirsiniz.'
-            },
-            {
-                id: 57,
-                name: 'Beykoz Korusu (Abraham Paşa Korusu)',
-                district: 'Beykoz',
-                neighborhood: 'Beykoz Merkez',
-                category: 'Park, Koru & Doğa',
-                tags: ['Boğaz Manzaralı', 'Ücretsiz Giriş'],
-                image: wmImg('Beykoz_Mecidiye_Pavilion.jpg'),
-                desc: 'Sultan Abdülaziz döneminde Abraham Paşa tarafından düzenlenen, egzotik ağaç türleri, şelaleleri ve Boğaz manzarasıyla ünlü tarihi koru.',
-                tip: 'Koru içindeki sosyal tesislerde Boğaz’a karşı kahvaltı yapabilirsiniz.'
-            },
-            {
-                id: 58,
-                name: 'Amcazade Hüseyin Paşa Yalısı (Kırmızı Yalı)',
-                district: 'Beykoz',
-                neighborhood: 'Anadolu Hisarı',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Anadoluhisarı.JPG'),
-                desc: '1699 yılında inşa edilen ve Boğaz’ın günümüze ulaşan en eski sivil ahşap yalısı olarak bilinen, aşı boyalı tarihi divanhane.',
-                tip: 'Anadolu Hisarı kıyısından veya şehir hatları vapurundan Boğaz’ın bu en eski yalısını görebilirsiniz.'
-            },
-            {
-                id: 59,
-                name: 'Hekimbaşı Salih Efendi Yalısı',
-                district: 'Beykoz',
-                neighborhood: 'Anadolu Hisarı',
-                category: 'Saray, Kasır & Kale',
-                tags: ['Boğaz Manzaralı', 'Tarihi Mekan'],
-                image: wmImg('Anadoluhisarı.JPG'),
-                desc: '19. yüzyılda saray hekimbaşı Salih Efendi tarafından yaptırılan, aşı boyalı ahşap cephesiyle Boğaz’ın simge yalılarından biri.',
-                tip: 'Anadolu Hisarı–Kanlıca sahil yürüyüşü sırasında yakından incelenebilir.'
-            },
-            {
-                id: 60,
-                name: 'Anadolu Kavağı Balıkçı Çarşısı',
-                district: 'Beykoz',
-                neighborhood: 'Anadolu Kavağı',
-                category: 'Kafe & Restoran',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı'],
-                image: wmImg('Yoros_Kalesi_-_Yoros_Castle_-_panoramio_(1).jpg'),
-                desc: 'Boğaz vapur hattının son durağında yer alan, taze deniz ürünleri, midye tavası ve Yoros Kalesi manzarasıyla ünlü sahil kasabası.',
-                tip: 'Eminönü’nden kalkan Boğaz turu vapuruyla gelip Yoros Kalesi tırmanışı sonrası sahilde mola verin.'
-            },
-            {
-                id: 61,
-                name: 'Göztepe Tabiat Parkı (Beykoz)',
-                district: 'Beykoz',
-                neighborhood: 'Göztepe',
-                category: 'Park, Koru & Doğa',
-                tags: ['Ücretsiz Giriş'],
-                image: wmImg('Polonezköy_nature_panorama.jpg'),
-                desc: 'Anadolu Hisarı sırtlarında yer alan, yürüyüş ve bisiklet parkurlarıyla şehir içinde nefes alma imkanı sunan orman parkı.',
-                tip: 'Sabah koşusu ve doğa yürüyüşü için sakin ve güvenli parkurlar sunar.'
-            },
-            {
-                id: 62,
-                name: 'Beykoz Sahil Parkı & Yalıköy Kıyısı',
-                district: 'Beykoz',
-                neighborhood: 'Yalıköy / Merkez',
-                category: 'Kafe & Restoran',
-                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş'],
-                image: wmImg('Beykoz_Mecidiye_Pavilion.jpg'),
-                desc: 'Yeniköy ve Tarabya koylarına karşı uzanan geniş sahil yürüyüş yolu, çay bahçeleri ve gün batımı manzarasıyla Beykoz’un kalbi.',
-                tip: 'Akşamüstü balıkçı teknelerinin dönüşünü ve karşı kıyıdaki Yeniköy ışıklarının yanışını izleyin.'
-            }
-        ];
-
-        // =========================================================================
-        // 3. @GEZİKİYATRİST ÖNE ÇIKAN REELS VİTRİNİ VERİLERİ
-        // =========================================================================
-        const featuredReels = [
-            {
-                district: 'Üsküdar',
-                duration: '0:58',
-                title: 'Kız Kulesi’nden Şemsi Paşa’ya: Rüzgarın Mimarı Sinan',
-                caption: 'Kuşların üzerine konmadığı rivayet edilen Şemsi Paşa Camii’nin akustik ve rüzgar sırrını sahilde inceliyoruz.',
-                url: 'https://www.instagram.com/gezikiyatrist/'
-            },
-            {
-                district: 'Beykoz',
-                duration: '1:12',
-                title: 'Hidiv Kasrı’nın Gizli Kulesi & Çubuklu Korusu Yürüyüşü',
-                caption: '1907 Art Nouveau zarafeti, buharlı asansör hikayesi ve Boğaz’a hakim kule terasından panoramik bakış.',
-                url: 'https://www.instagram.com/gezikiyatrist/'
-            },
-            {
-                district: 'Üsküdar',
-                duration: '0:54',
-                title: 'Kuzguncuk Bostanı’ndan Fethi Paşa Korusu’na Sabah Rotası',
-                caption: '700 yıllık bostan geleneği, cumbalı ahşap evler ve 15 Temmuz Şehitler Köprüsü’ne karşı kahve molası.',
-                url: 'https://www.instagram.com/gezikiyatrist/'
-            },
-            {
-                district: 'Beykoz',
-                duration: '1:05',
-                title: 'Anadolu Hisarı’ndan Yoros Kalesi’ne Boğaz’ın Kuzey Kapısı',
-                caption: '1395 tarihli Güzelce Hisar burçlarından Karadeniz ufkuyla buluşan Yoros Kalesi’ne uzanan kültür rotası.',
-                url: 'https://www.instagram.com/gezikiyatrist/'
-            }
-        ];
-
-        // =========================================================================
-        // 4. DİNAMİK PANORAMA DURAKLARI (1–7)
+        // 2. EL ÇİZİMİ PANORAMA 7 İNTERAKTİF DURAK VERİSİ
         // =========================================================================
         const sketchLandmarks = [
             {
@@ -1854,49 +1111,817 @@
             {
                 badge: '2 • Üsküdar',
                 title: 'Mihrimah Sultan & Şemsi Paşa Külliyesi',
-                desc: 'Mimar Sinan’ın Boğaz rüzgarlarını hesaplayarak inşa ettiği "Kuşkonmaz" Şemsi Paşa ve İskele Mihrimah Sultan külliyeleri.',
+                desc: 'Mimar Sinan’ın Üsküdar meydanı ve deniz kıyısındaki iki zarif şaheseri.',
                 searchKey: 'Mihrimah'
             },
             {
                 badge: '3 • Üsküdar',
                 title: 'Büyük Çamlıca Camii, Çamlıca Kulesi & Türk Bayrağı',
-                desc: 'Üsküdar sırtlarında 6 minareli Büyük Çamlıca Camii, 369 metrelik Çamlıca Kulesi ve gönderde dalgalanan ay-yıldızlı Türk bayrağı.',
+                desc: 'İstanbul’un en yüksek tepesinde yükselen 6 minareli Büyük Çamlıca Camii, Çamlıca Kulesi ve dalgalanan ay-yıldızlı Türk bayrağı.',
                 searchKey: 'Çamlıca'
             },
             {
                 badge: '4 • Üsküdar',
                 title: '15 Temmuz Şehitler Köprüsü & Beylerbeyi Sarayı',
-                desc: 'İki kıtayı birbirine bağlayan Boğaz köprüsü ve hemen ayağındaki Sultan Abdülaziz dönemi Beylerbeyi Sarayı.',
+                desc: 'İki kıtayı birleştiren Boğaziçi gerdanlığı ve Sultan Abdülaziz’in yazlık sahil sarayı.',
                 searchKey: 'Beylerbeyi'
             },
             {
                 badge: '5 • Beykoz',
-                title: 'Küçüksu Kasrı & Anadolu Hisarı (Güzelce Hisar)',
-                desc: 'Göksu Deresi kıyısında mermer oymalı Küçüksu Kasrı ve 1395 tarihli Yıldırım Bayezid eseri Anadolu Hisarı.',
-                searchKey: 'Anadolu Hisarı'
+                title: 'Küçüksu Kasrı & Anadolu Hisarı',
+                desc: 'Göksu Deresi kıyısında barok süslemeli Küçüksu Kasrı ve Yıldırım Bayezid’in 1395 tarihli Güzelce Hisar’ı.',
+                searchKey: 'Küçüksu'
             },
             {
                 badge: '6 • Beykoz',
                 title: 'Hidiv Kasrı & Kanlıca Koyu',
-                desc: 'Çubuklu sırtlarında Art Nouveau kulesiyle Hidiv Kasrı ve pudra şekerli yoğurduyla ünlü Kanlıca koyu.',
-                searchKey: 'Hidiv Kasrı'
+                desc: 'Çubuklu sırtlarında Art Nouveau tarzı kulesiyle Hidiv Kasrı ve pudra şekerli yoğurduyla ünlü Kanlıca koyu.',
+                searchKey: 'Hidiv'
             },
             {
                 badge: '7 • Beykoz',
-                title: 'Yoros Kalesi & Yavuz Sultan Selim Köprüsü',
-                desc: 'Boğaz’ın Karadeniz’e açıldığı zirvede yer alan tarihi Yoros Kalesi burçları.',
-                searchKey: 'Yoros Kalesi'
+                title: 'Yoros Kalesi & Karadeniz Çıkışı',
+                desc: 'Anadolu Kavağı sırtlarında Boğaz’ın Karadeniz’e açıldığı noktayı gözleyen görkemli Doğu Roma–Ceneviz kalesi.',
+                searchKey: 'Yoros'
             }
         ];
 
         // =========================================================================
-        // 5. UYGULAMA DURUM DEĞİŞKENLERİ (STATE)
+        // 3. @GEZİKİYATRİST ÖNE ÇIKAN REELS VİTRİNİ VERİLERİ
+        // =========================================================================
+        const featuredReels = [
+            {
+                district: 'Üsküdar',
+                duration: '00:54',
+                title: 'Kız Kulesi’nde Altın Saat & Salacak Sahil Rotası',
+                caption: 'Şemsi Paşa Camii’nden başlayıp Kız Kulesi manzarasına uzanan gün batımı yürüyüş rehberi.',
+                url: 'https://www.instagram.com/gezikiyatrist/'
+            },
+            {
+                district: 'Beykoz',
+                duration: '01:08',
+                title: 'Anadolu Hisarı’ndan Küçüksu Kasrı’na Tarih Yürüyüşü',
+                caption: 'Göksu Deresi kıyısında 1395’ten 19. yüzyıl Osmanlı saray mimarisine uzanan gizli duraklar.',
+                url: 'https://www.instagram.com/gezikiyatrist/'
+            },
+            {
+                district: 'Üsküdar',
+                duration: '00:49',
+                title: 'Kuzguncuk Bostanı ve Tarihi Ahşap Evlerin Hikayesi',
+                caption: 'İcadiye Caddesi’nden tarihi bostana uzanan komşuluk kültürü ve mimari detaylar.',
+                url: 'https://www.instagram.com/gezikiyatrist/'
+            },
+            {
+                district: 'Beykoz',
+                duration: '01:12',
+                title: 'Kanlıca’dan Yoros Kalesi’ne Boğaz’ın Kuzey Ucu',
+                caption: 'Hidiv Kasrı kulesinden Anadolu Kavağı zirvesine panoramik Boğaz seyri.',
+                url: 'https://www.instagram.com/gezikiyatrist/'
+            }
+        ];
+
+        // =========================================================================
+        // 4. ÜSKÜDAR (33) VE BEYKOZ (29) TOPLAM 62 DURAK VERİTABANI
+        // =========================================================================
+        const venuesData = [
+            // --- ÜSKÜDAR (33 DURAK) ---
+            {
+                id: 1,
+                name: 'Kız Kulesi',
+                district: 'Üsküdar',
+                neighborhood: 'Salacak Açıkları',
+                category: 'Saray, Kasır & Kale',
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Maiden's_Tower_in_Istanbul.jpg?width=900",
+                desc: 'Antik çağlardan Osmanlı’ya deniz feneri, gümrük istasyonu ve savunma kulesi olarak hizmet veren, İstanbul Boğazı’nın en ikonik adacık yapısı.',
+                tip: 'Salacak sahilinden kalkan teknelerle geçip gün batımından 45 dakika önce seyir balkonuna çıkın.',
+                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan']
+            },
+            {
+                id: 2,
+                name: 'Mihrimah Sultan Camii (İskele Camii)',
+                district: 'Üsküdar',
+                neighborhood: 'Üsküdar İskele Meydanı',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mihrimah_Sultan_Mosque.jpg?width=900',
+                desc: 'Kanuni Sultan Süleyman’ın kızı Mihrimah Sultan adına Mimar Sinan tarafından 1548 yılında inşa edilen, yüksek son cemaat yeriyle ünlü külliye.',
+                tip: 'Avludaki şadırvan ve taş işçiliğini inceledikten sonra üst terastan Boğaz’a bakın.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 3,
+                name: 'Şemsi Paşa Camii (Kuşkonmaz Camii)',
+                district: 'Üsküdar',
+                neighborhood: 'Salacak Sahili',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C5%9Eemsi_Pasha_Mosque_2022.jpg?width=900',
+                desc: 'Mimar Sinan’ın 1580 yılında rüzgar akımlarını hesaplayarak üzerine kuşların konmayacağı şekilde deniz kıyısına kondurduğu minyatür külliye.',
+                tip: 'Dalga seslerinin avluya vurduğu ikindi vaktinde kıyı duvarında kısa bir mola verin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 4,
+                name: 'Büyük Çamlıca Camii',
+                district: 'Üsküdar',
+                neighborhood: 'Çamlıca Tepesi',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%BCy%C3%BCk_%C3%87aml%C4%B1ca_Camii.jpg?width=900',
+                desc: '6 minaresi ve 72 metre yüksekliğindeki ana kubbesiyle İstanbul’un tüm tepelerinden görülen, bünyesinde İslam Medeniyetleri Müzesi barındıran anıtsal yapı.',
+                tip: 'Cami avlusundaki panoramik seyir terasından iki kıtayı aynı karede fotoğraflayın.',
+                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş']
+            },
+            {
+                id: 5,
+                name: 'Çamlıca Kulesi',
+                district: 'Üsküdar',
+                neighborhood: 'Küçük Çamlıca',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87aml%C4%B1ca_Tower.jpg?width=900',
+                desc: '369 metre yüksekliğiyle Avrupa’nın en yüksek yapılarından biri olan, lale formundan esinlenen modern mimarisi ve 360 derece seyir katlarıyla öne çıkan kule.',
+                tip: 'Açık havalarda Adalar’dan Yavuz Sultan Selim Köprüsü’ne kadar kesintisiz görüş sunar.',
+                tags: ['Boğaz Manzaralı', 'Gün Batımı']
+            },
+            {
+                id: 6,
+                name: 'Beylerbeyi Sarayı',
+                district: 'Üsküdar',
+                neighborhood: 'Beylerbeyi Sahili',
+                category: 'Saray, Kasır & Kale',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi_Palace.jpg?width=900',
+                desc: 'Sultan Abdülaziz tarafından Sarkis Balyan’a yaptırılan, doğu ve batı üsluplarını deniz kıyısında buluşturan yazlık Osmanlı imparatorluk sarayı.',
+                tip: 'Set bahçelerindeki manolya ağaçları ve deniz köşklerini mutlaka gezin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 7,
+                name: 'Adile Sultan Kasrı',
+                district: 'Üsküdar',
+                neighborhood: 'Validebağ / Altunizade',
+                category: 'Saray, Kasır & Kale',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adile_Sultan_Pavilion.jpg?width=900',
+                desc: 'Sultan Abdülaziz tarafından kız kardeşi Adile Sultan için yaptırılan, Hababam Sınıfı filmlerine de ev sahipliği yapmış tarihi kasır.',
+                tip: 'Kasrın içindeki Hababam Sınıfı Müzesi odasını ve Validebağ Korusu girişini birlikte planlayın.',
+                tags: ['Tarihi Mekan']
+            },
+            {
+                id: 8,
+                name: 'Kuzguncuk Bostanı & Tarihi Evler',
+                district: 'Üsküdar',
+                neighborhood: 'Kuzguncuk',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kuzguncuk.jpg?width=900',
+                desc: '700 yıllık kent bostanı, yan yana duran cami, kilise ve sinagogları ile cumbalı ahşap konaklarıyla Boğaz’ın en özgün kültür mahallesi.',
+                tip: 'İcadiye Caddesi’nde yürüyüp bostan içindeki ahşap yürüyüş yollarında soluklanın.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 9,
+                name: 'Tarihi Çengelköy Çınaraltı',
+                district: 'Üsküdar',
+                neighborhood: 'Çengelköy Sahili',
+                category: 'Kafe & Restoran',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87engelk%C3%B6y_Bosphorus.jpg?width=900',
+                desc: 'Asırlık çınar ağacının gölgesinde Boğaz’ın hemen sıfırında yer alan, dışarıdan alınan börekle çay içme geleneğini yaşatan efsanevi çay bahçesi.',
+                tip: 'Sabah erken saatlerde Çengelköy börekçisinden taze börek alıp deniz kenarı masalara oturun.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 10,
+                name: 'Kuleli Askeri Lisesi (Tarihi Kışla)',
+                district: 'Üsküdar',
+                neighborhood: 'Kuleli / Çengelköy',
+                category: 'Saray, Kasır & Kale',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kuleli_Military_High_School.jpg?width=900',
+                desc: '1843 yılında Sultan Abdülmecid döneminde inşa edilen, ikiz kuleleri ve neo-klasik cephesiyle Boğaz siluetinin en görkemli kıyı yapılarından biri.',
+                tip: 'Çengelköy’den Vaniköy’e uzanan sahil yürüyüşünde en etkileyici fotoğraf noktasını sunar.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 11,
+                name: 'Fethi Paşa Korusu',
+                district: 'Üsküdar',
+                neighborhood: 'Paşalimanı / Kuzguncuk',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fethi_Pa%C5%9Fa_Korusu.jpg?width=900',
+                desc: 'Kuzguncuk ile Paşalimanı sırtları arasında uzanan, asırlık ağaçları ve 15 Temmuz Şehitler Köprüsü’ne bakan teraslarıyla ünlü Boğaz korusu.',
+                tip: 'Koru içindeki tarihi köşk terasında Boğaz’a karşı sabah kahvesi molası verin.',
+                tags: ['Boğaz Manzaralı', 'Ücretsiz Giriş']
+            },
+            {
+                id: 12,
+                name: 'Nakkaştepe Millet Bahçesi',
+                district: 'Üsküdar',
+                neighborhood: 'Nakkaştepe / Kuzguncuk',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bosphorus_Bridge_from_Nakka%C5%9Ftepe.jpg?width=900',
+                desc: '15 Temmuz Şehitler Köprüsü’nü tam cepheden gören ahşap seyir terasları, yürüyüş parkurları ve doğa alanlarıyla öne çıkan seyir noktası.',
+                tip: 'Köprü ışıklarının yandığı akşam saatlerinde panoramik manzara eşsizdir.',
+                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş']
+            },
+            {
+                id: 13,
+                name: 'Valide-i Atik Külliyesi',
+                district: 'Üsküdar',
+                neighborhood: 'Valide-i Atik / Toptaşı',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Atik_Valide_Mosque.jpg?width=900',
+                desc: 'Nurbanu Sultan adına Mimar Sinan’ın son büyük külliyesi olarak inşa edilen; medrese, darüşşifa, kervansaray ve hamamdan oluşan dev kompleks.',
+                tip: 'Avludaki asırlık çınarların altında Mimar Sinan’ın mekan kurgusunu sakinlikle inceleyin.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 14,
+                name: 'Çinili Camii ve Tarihi Çinili Hamamı',
+                district: 'Üsküdar',
+                neighborhood: 'Valide-i Atik',
+                category: 'Tarihi Hamam',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87inili_Mosque.jpg?width=900',
+                desc: 'Kösem Sultan tarafından 1640 yılında yaptırılan, 17. yüzyıl İznik ve Kütahya çinileriyle bezeli cami ve bitişiğindeki tarihi çifte hamam.',
+                tip: 'Caminin iç duvarlarındaki turkuaz ağırlıklı çini panoları mutlaka yakından görün.',
+                tags: ['Tarihi Mekan']
+            },
+            {
+                id: 15,
+                name: 'Aziz Mahmud Hüdayi Camii ve Türbesi',
+                district: 'Üsküdar',
+                neighborhood: 'Üsküdar Merkez',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aziz_Mahmud_H%C3%BCdayi_Mosque.jpg?width=900',
+                desc: 'İstanbul’un manevi önderlerinden Aziz Mahmud Hüdayi’nin 1595 yılında kurduğu dergah, cami, türbe ve tarihi çeşmelerden oluşan külliye.',
+                tip: 'Külliye avlusundan Üsküdar çatılarına ve Boğaz’a açılan dar tarihi sokakları takip edin.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 16,
+                name: 'Yeni Valide Camii',
+                district: 'Üsküdar',
+                neighborhood: 'Üsküdar Meydanı',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yeni_Valide_Mosque.jpg?width=900',
+                desc: 'Sultan III. Ahmed’in annesi Gülnuş Emetullah Valide Sultan adına 1710 yılında yaptırılan, Lale Devri zarafetini yansıtan külliye.',
+                tip: 'Caminin köşesindeki kuş evlerini ve oymalı mermer sebili incelemeyi unutmayın.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 17,
+                name: 'Selimiye Kışlası & Florence Nightingale Müzesi',
+                district: 'Üsküdar',
+                neighborhood: 'Selimiye',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Selimiye_Barracks.jpg?width=900',
+                desc: 'Sultan III. Selim tarafından kurulan ve modern hemşireliğin öncüsü Florence Nightingale’in Kırım Savaşı sırasında görev yaptığı tarihi kışla.',
+                tip: 'Kışlanın kuzeybatı kulesindeki müze odası randevu ile ziyaret edilebilmektedir.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 18,
+                name: 'Büyük Selimiye Camii',
+                district: 'Üsküdar',
+                neighborhood: 'Selimiye',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%BCy%C3%BCk_Selimiye_Mosque.jpg?width=900',
+                desc: 'Sultan III. Selim tarafından Nizam-ı Cedid külliyesinin parçası olarak inşa ettirilen, geniş kubbesi ve mermer hünkar mahfiliyle dikkat çeken cami.',
+                tip: 'Cami çevresindeki tarihi muvakkithane ve taş kemerli sokakları gezin.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 19,
+                name: 'Nevmekân Sahil',
+                district: 'Üsküdar',
+                neighborhood: 'Üsküdar Sahili',
+                category: 'Kafe & Restoran',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%9Csk%C3%BCdar_coast.jpg?width=900',
+                desc: 'Devasa cam kubbesi, binlerce kitaplık kütüphanesi, sergi salonu ve Boğaz’a bakan çalışma alanlarıyla modern kültür ve kafe durağı.',
+                tip: 'Orta kubbe altındaki kütüphane bölümünde kitap okuduktan sonra sahil terasına geçin.',
+                tags: ['Boğaz Manzaralı', 'Ücretsiz Giriş']
+            },
+            {
+                id: 20,
+                name: 'Nevmekân Bağlarbaşı',
+                district: 'Üsküdar',
+                neighborhood: 'Bağlarbaşı',
+                category: 'Kafe & Restoran',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ba%C4%9Flarba%C5%9F%C4%B1_%C3%9Csk%C3%BCdar.jpg?width=900',
+                desc: 'Tarihi tramvay deposunun restore edilmesiyle kültür sanat merkezi ve kitap kafeye dönüştürülen yüksek tavanlı endüstriyel miras yapısı.',
+                tip: 'Kış bahçesi bölümünde sakin bir çalışma veya okuma molası verebilirsiniz.',
+                tags: ['Tarihi Mekan']
+            },
+            {
+                id: 21,
+                name: 'Şakirin Camii',
+                district: 'Üsküdar',
+                neighborhood: 'Karacaahmet / Bağlarbaşı',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C5%9Eakirin_Mosque.jpg?width=900',
+                desc: 'Modern cami mimarisinin dünyadaki en özgün örneklerinden biri olan, su damlası formlu avizesi ve cam mihrabıyla tanınan çağdaş eser.',
+                tip: 'İç mekandaki hat sanatı ve ışık oyunlarını öğle güneşinde gözlemleyin.',
+                tags: ['Ücretsiz Giriş']
+            },
+            {
+                id: 22,
+                name: 'Beylerbeyi Hamamı',
+                district: 'Üsküdar',
+                neighborhood: 'Beylerbeyi',
+                category: 'Tarihi Hamam',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi_Mosque_and_coast.jpg?width=900',
+                desc: '1778 yılında Sultan I. Abdülhamid tarafından Beylerbeyi Külliyesi’ne gelir getirmesi amacıyla yaptırılan geleneksel Osmanlı hamamı.',
+                tip: 'Beylerbeyi İskelesi ve Saray gezisi sonrasında tarihi atmosferi deneyimleyebilirsiniz.',
+                tags: ['Tarihi Mekan']
+            },
+            {
+                id: 23,
+                name: 'Tarihi Çengelköy Hamamı',
+                district: 'Üsküdar',
+                neighborhood: 'Çengelköy',
+                category: 'Tarihi Hamam',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87engelk%C3%B6y_Istanbul.jpg?width=900',
+                desc: 'Çengelköy çarşısının merkezinde yer alan, kubbeli sıcaklık bölümü ve mermer kurnalarıyla semtin köklü hamam kültürünü yaşatan yapı.',
+                tip: 'Çengelköy sokaklarını gezdikten sonra tarihi çarşı dokusunu keşfedin.',
+                tags: ['Tarihi Mekan']
+            },
+            {
+                id: 24,
+                name: 'Kandilli Rasathanesi & Tarihi Tepeler',
+                district: 'Üsküdar',
+                neighborhood: 'Kandilli',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kandilli_Istanbul.jpg?width=900',
+                desc: '1868 yılında Rasathane-i Amire olarak kurulan, Boğaz’ın en dar ve akıntılı noktasına hakim tepede konumlanan köklü bilim kurumu.',
+                tip: 'Kandilli iskelesinden yukarı çıkan tarihi yokuşta Boğaz’ın iki yakasını seyredin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 25,
+                name: 'Vaniköy Camii',
+                district: 'Üsküdar',
+                neighborhood: 'Vaniköy Sahili',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vanik%C3%B6y_Mosque.jpg?width=900',
+                desc: '1665 yılında Vani Mehmed Efendi tarafından deniz kıyısında yaptırılan, ahşap çatısı ve hünkar mahfiliyle Boğaz’ın en zarif yalı camilerinden biri.',
+                tip: 'Restorasyon sonrası özgün ahşap dokusuna kavuşan sahil cephesini yakından görün.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 26,
+                name: 'Küçük Çamlıca Korusu',
+                district: 'Üsküdar',
+                neighborhood: 'Küçük Çamlıca',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%BC%C3%A7%C3%BCk_%C3%87aml%C4%B1ca_Korusu.jpg?width=900',
+                desc: 'Cihannüma, Topkapı ve Sofa köşklerini barındıran, bahar aylarında lale ve erguvan şölenine sahne olan tarihi koru.',
+                tip: 'Topkapı Köşkü önündeki bahçeden Marmara Denizi ve Adalar manzarasını izleyin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 27,
+                name: 'Büyük Çamlıca Korusu',
+                district: 'Üsküdar',
+                neighborhood: 'Büyük Çamlıca',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87aml%C4%B1ca_Hill_Istanbul.jpg?width=900',
+                desc: 'İstanbul’un en bilinen seyir tepelerinden biri olan, asırlık fıstık çamları ve Boğaz’a hakim yürüyüş yollarıyla ünlü doğa alanı.',
+                tip: 'Gün batımında Haliç ve Tarihi Yarımada siluetinin kızıllığını izleyin.',
+                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş']
+            },
+            {
+                id: 28,
+                name: 'Validebağ Korusu',
+                district: 'Üsküdar',
+                neighborhood: 'Altunizade / Koşuyolu',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Valideba%C4%9F_Korusu.jpg?width=900',
+                desc: 'Anadolu Yakası’nın ikinci büyük yeşil alanı olan, yüzlerce kuş türüne ve anıt ağaçlara ev sahipliği yapan birinci derece doğal sit alanı.',
+                tip: 'Sabah kuş sesleri eşliğinde korunun toprak patikalarında yürüyüş yapın.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 29,
+                name: 'Beylerbeyi Camii (Hamid-i Evvel)',
+                district: 'Üsküdar',
+                neighborhood: 'Beylerbeyi İskele',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi_Mosque.jpg?width=900',
+                desc: '1778 yılında Sultan I. Abdülhamid tarafından deniz kıyısında yaptırılan, tek kubbeli barok-rokoko detayları ve zengin çinileriyle tanınan yalı camii.',
+                tip: 'Deniz tarafındaki revaklı girişi ve iç mekandaki kalem işi süslemeleri inceleyin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 30,
+                name: 'Rum Mehmet Paşa Camii',
+                district: 'Üsküdar',
+                neighborhood: 'Üsküdar Sahil',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rum_Mehmed_Pasha_Mosque.jpg?width=900',
+                desc: 'Fatih Sultan Mehmed’in veziriazamlarından Rum Mehmet Paşa tarafından 1471 yılında yaptırılan, erken dönem Osmanlı mimarisinin Üsküdar’daki en eski örneklerinden biri.',
+                tip: 'Bizans ve erken Osmanlı tuğla-taş almaşık duvar örgüsünü yakından gözlemleyin.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 31,
+                name: 'Üsküdar Uçurtma Müzesi',
+                district: 'Üsküdar',
+                neighborhood: 'Salacak / Aziz Mahmud',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kites_festival.jpg?width=900',
+                desc: 'Türkiye’nin ilk ve tek uçurtma müzesi olan, 6 kıtadan 39 ülkeden toplanmış 3.000’i aşkın uçurtma ve yayının sergilendiği renkli kültür durağı.',
+                tip: 'Çocuklarla birlikte ziyaret edip kendi uçurtmanızı yapma atölyelerine katılabilirsiniz.',
+                tags: ['Ücretsiz Giriş']
+            },
+            {
+                id: 32,
+                name: 'Üsküdar Balıkçılar Çarşısı & Tarihi Lokantalar',
+                district: 'Üsküdar',
+                neighborhood: 'Üsküdar Merkez',
+                category: 'Kafe & Restoran',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%9Csk%C3%BCdar_Market.jpg?width=900',
+                desc: 'Üsküdar çarşısının kalbinde yer alan, asırlık esnaf lokantaları, taze Boğaz balıkları ve geleneksel tatlıcılarıyla ünlü gastronomi sokağı.',
+                tip: 'Öğle saatlerinde asırlık esnaf lokantalarında geleneksel Osmanlı-Türk mutfağını tadın.',
+                tags: ['Tarihi Mekan']
+            },
+            {
+                id: 33,
+                name: 'Salacak Sahil Yürüyüş Yolu & Gün Batımı Terası',
+                district: 'Üsküdar',
+                neighborhood: 'Salacak',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salacak_%C3%9Csk%C3%BCdar_sunset.jpg?width=900',
+                desc: 'Kız Kulesi, Topkapı Sarayı, Ayasofya ve Sultanahmet siluetini aynı anda izleme imkanı sunan İstanbul’un en ünlü gün batımı sahili.',
+                tip: 'Gün batımından 30 dakika önce gelip tarihi yarımada siluetinin kızıllığını izleyin.',
+                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş']
+            },
+
+            // --- BEYKOZ (29 DURAK) ---
+            {
+                id: 34,
+                name: 'Yoros Kalesi',
+                district: 'Beykoz',
+                neighborhood: 'Anadolu Kavağı',
+                category: 'Saray, Kasır & Kale',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Yoros_Kalesi_2014.jpg?width=900',
+                desc: 'İstanbul Boğazı’nın Karadeniz’e açıldığı stratejik tepede yükselen, Doğu Roma ve Ceneviz dönemlerinden kalma ikiz burçlu görkemli kale.',
+                tip: 'Anadolu Kavağı iskelesinden 20 dakikalık yürüyüşle çıkıp Yavuz Sultan Selim Köprüsü’nü tepeden izleyin.',
+                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 35,
+                name: 'Küçüksu Kasrı',
+                district: 'Beykoz',
+                neighborhood: 'Göksu / Anadolu Hisarı',
+                category: 'Saray, Kasır & Kale',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%BC%C3%A7%C3%BCksu_Palace.jpg?width=900',
+                desc: 'Sultan Abdülmecid tarafından Nigoğos Balyan’a yaptırılan, dantel gibi işlenmiş kabartmalı mermer cephesiyle göz kamaştıran Boğaz kasrı.',
+                tip: 'Deniz cephesindeki barok merdivenleri ve rıhtım çeşmesini yakından inceleyin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 36,
+                name: 'Anadolu Hisarı (Güzelce Hisar)',
+                district: 'Beykoz',
+                neighborhood: 'Anadolu Hisarı',
+                category: 'Saray, Kasır & Kale',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadoluhisar%C4%B1.JPG?width=900',
+                desc: '1395 yılında Yıldırım Bayezid tarafından Göksu Deresi’nin Boğaz’a döküldüğü noktada inşa ettirilen, İstanbul’un fethine giden yolun ilk kalesi.',
+                tip: 'Restorasyon sonrası açılan sur içi seyir yolundan Boğaz’ın en dar noktasını izleyin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 37,
+                name: 'Hidiv Kasrı',
+                district: 'Beykoz',
+                neighborhood: 'Çubuklu',
+                category: 'Saray, Kasır & Kale',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Khedive_Palace.jpg?width=900',
+                desc: '1907 yılında Mısır Hidivi II. Abbas Hilmi Paşa tarafından yaptırılan, Art Nouveau üslubundaki zarif kulesi ve gül bahçeleriyle ünlü tarihi kasır.',
+                tip: 'Bahar aylarında yüzlerce çeşit lale ve gülün açtığı koru bahçesinde yürüyüş yapın.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 38,
+                name: 'Beykoz Mecidiye Kasrı',
+                district: 'Beykoz',
+                neighborhood: 'Yalıköy / Hünkar İskelesi',
+                category: 'Saray, Kasır & Kale',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_Mecidiye_Kasr%C4%B1.jpg?width=900',
+                desc: 'Mısır Valisi Kavalalı Mehmed Ali Paşa tarafından Sultan Abdülmecid’e hediye olarak yaptırılan, Boğaz’ın ilk kagir kasrı.',
+                tip: 'İç mekandaki somaki mermer kaplamalar ve dev kristal avizeleri mutlaka görün.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 39,
+                name: 'Hz. Yuşa Tepesi ve Türbesi',
+                district: 'Beykoz',
+                neighborhood: 'Anadolu Kavağı / Yuşa',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Joshua%27s_Hill_Istanbul.jpg?width=900',
+                desc: 'Deniz seviyesinden 201 metre yükseklikte konumlanan, Boğaz’ın kuzey girişine hakim huzurlu manevi ziyaret ve seyir noktası.',
+                tip: 'Yoros Kalesi ziyaretiyle birleştirerek Boğaz’ın iki yakasını kuş bakışı izleyin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 40,
+                name: 'Kanlıca İskelesi & Tarihi Kanlıca Yoğurtçuları',
+                district: 'Beykoz',
+                neighborhood: 'Kanlıca',
+                category: 'Kafe & Restoran',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kanlica.JPG?width=900',
+                desc: 'Asırlık çınarların gölgesinde pudra şekerli manda yoğurdu geleneğiyle özdeşleşen, Boğaz’ın en şiirsel koylarından biri.',
+                tip: 'İskele meydanında pudra şekerli veya ballı Kanlıca yoğurdunu deniz kenarında deneyin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 41,
+                name: 'Mihrabat Korusu',
+                district: 'Beykoz',
+                neighborhood: 'Kanlıca Sırtları',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bosphorus_view_from_Beykoz.jpg?width=900',
+                desc: 'Kanlıca sırtlarında Ortaköy’den İstinye’ye kadar uzanan Avrupa Yakası sahil şeridini panaromik gören asırlık fıstık çamı korusu.',
+                tip: 'Özellikle gün batımı saatlerinde Boğaz köprülerini aynı karede yakalayın.',
+                tags: ['Boğaz Manzaralı', 'Gün Batımı']
+            },
+            {
+                id: 42,
+                name: 'Otağtepe Fatih Korusu',
+                district: 'Beykoz',
+                neighborhood: 'Kavacık / Anadolu Hisarı',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fatih_Sultan_Mehmet_Bridge_from_Ota%C4%9Ftepe.jpg?width=900',
+                desc: 'Fatih Sultan Mehmet Köprüsü’nün hemen yanı başında yer alan, endemik bitki koleksiyonu ve eşsiz Boğaz teraslarıyla ünlü tema parkı.',
+                tip: 'Köprü ayaklarının hemen üzerindeki seyir terasında fotoğraf çekmeyi unutmayın.',
+                tags: ['Boğaz Manzaralı', 'Gün Batımı', 'Ücretsiz Giriş']
+            },
+            {
+                id: 43,
+                name: 'Beykoz Cam ve Billur Müzesi',
+                district: 'Beykoz',
+                neighborhood: 'Beykoz Merkez',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_Glass_and_Crystal_Museum.jpg?width=900',
+                desc: 'Sultan Abdülaziz’in veziri Abraham Paşa’nın tarihi koru içindeki ahır binasının restore edilmesiyle kurulan, Osmanlı Çeşm-i Bülbül sanatını sergileyen müze.',
+                tip: 'Müze bahçesindeki anıt ağaçlar arasında yürüyüp cam üfleme eserlerini inceleyin.',
+                tags: ['Tarihi Mekan']
+            },
+            {
+                id: 44,
+                name: 'Beykoz Kundura Kültür & Sanat Merkezi',
+                district: 'Beykoz',
+                neighborhood: 'Yalıköy / Beykoz',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_coast_Bosphorus.jpg?width=900',
+                desc: '1810 yılında kurulan tarihi Sümerbank Deri ve Kundura Fabrikası’nın dönüştürülmesiyle oluşturulan kültür, hafıza ve sahne sanatları alanı.',
+                tip: 'Kundura Hafıza sergisini gezip Boğaz kıyısındaki iskelede gün batımını izleyin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 45,
+                name: 'Polonezköy Tabiat Parkı & Zofia Rızı Anı Evi',
+                district: 'Beykoz',
+                neighborhood: 'Polonezköy',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Polonezk%C3%B6y_nature_panorama.jpg?width=900',
+                desc: '1842 yılında kurulan tarihi köyün yemyeşil orman parkurları, ahşap anı evi ve doğayla iç içe kültür rotası.',
+                tip: 'Köy merkezindeki Zofia Rızı Anı Evi’ni gezdikten sonra 5 km’lik orman yürüyüş parkuruna girin.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 46,
+                name: 'Riva Kalesi & Riva Sahili',
+                district: 'Beykoz',
+                neighborhood: 'Riva',
+                category: 'Saray, Kasır & Kale',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Riva_Castle_Istanbul.jpg?width=900',
+                desc: 'Riva Deresi’nin Karadeniz’e döküldüğü kayalık burunda yer alan tarihi kıyı kalesi ve geniş kumsalıyla Beykoz’un Karadeniz yüzü.',
+                tip: 'Kale burçlarından Karadeniz dalgalarını izleyip sahil boyunca yürüyüş yapın.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 47,
+                name: 'Poyrazköy Limanı & Kalesi',
+                district: 'Beykoz',
+                neighborhood: 'Poyrazköy',
+                category: 'Saray, Kasır & Kale',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Poyrazk%C3%B6y_Istanbul.jpg?width=900',
+                desc: 'Yavuz Sultan Selim Köprüsü’nün Anadolu ayağında yer alan şirin balıkçı köyü, tarihi kale kalıntıları ve korunaklı koyu.',
+                tip: 'Liman mendireğinden Yavuz Sultan Selim Köprüsü’nün devasa ayaklarını yakından görün.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 48,
+                name: 'Anadolu Feneri & Tarihi Deniz Feneri',
+                district: 'Beykoz',
+                neighborhood: 'Anadolu Feneri',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadolu_Feneri_Lighthouse.jpg?width=900',
+                desc: '1856 yılında Kırım Savaşı sırasında gemilere yol göstermek amacıyla inşa edilen, Karadeniz ile Boğaz’ın birleştiği uçtaki tarihi fener.',
+                tip: 'Fenerin bulunduğu burundan Rumeli Feneri’ne uzanan açık deniz ufkunu seyredin.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 49,
+                name: 'Göksu Deresi & Tarihi Sandallar',
+                district: 'Beykoz',
+                neighborhood: 'Göksu / Anadolu Hisarı',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/G%C3%B6ksu_Stream_Istanbul.jpg?width=900',
+                desc: 'Osmanlı döneminde “Tatlı Sular” adıyla bilinen, söğüt ağaçlarının suya eğildiği kıyıları ve kayık gezintileriyle ünlü tarihi dere.',
+                tip: 'Dere kenarındaki ahşap iskelelerden kalkan teknelerle Boğaz ağzına kadar kısa bir tur yapın.',
+                tags: ['Boğaz Manzaralı', 'Tarihi Mekan']
+            },
+            {
+                id: 50,
+                name: 'Beykoz Korusu (Abraham Paşa Korusu)',
+                district: 'Beykoz',
+                neighborhood: 'Paşabahçe / Beykoz',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_Korusu.jpg?width=900',
+                desc: 'Paşabahçe ile Beykoz sırtları arasında uzanan, yapay mağaraları, tarihi havuzları ve asırlık ağaçlarıyla huzurlu doğa parkı.',
+                tip: 'Hafta sonu sabahlarında koru içindeki şelale ve gölet çevresinde yürüyüş yapın.',
+                tags: ['Boğaz Manzaralı', 'Ücretsiz Giriş']
+            },
+            {
+                id: 51,
+                name: 'İshak Ağa Çeşmesi (On Çeşmeler)',
+                district: 'Beykoz',
+                neighborhood: 'Beykoz Meydan',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C4%B0shak_A%C4%9Fa_Fountain_Beykoz.jpg?width=900',
+                desc: '1746 yılında Gümrük Emini İshak Ağa tarafından yaptırılan, yan yana on lülesinden berrak kaynak suyu akan anıtsal meydan çeşmesi.',
+                tip: 'Beykoz merkez yürüyüşüne bu tarihi on lüleli çeşmenin başından başlayın.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 52,
+                name: 'Serbostani Mustafa Ağa Camii',
+                district: 'Beykoz',
+                neighborhood: 'Beykoz Merkez',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_Istanbul_mosque.jpg?width=900',
+                desc: '16. yüzyılda Kanuni Sultan Süleyman’ın bostancıbaşılarından Mustafa Ağa tarafından yaptırılan, Beykoz meydanının en köklü tarihi camisi.',
+                tip: 'İshak Ağa Çeşmesi’nin hemen karşısındaki tarihi hazireyi ve taş işçiliğini inceleyin.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 53,
+                name: 'İskender Paşa Camii',
+                district: 'Beykoz',
+                neighborhood: 'Kanlıca Meydanı',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kanl%C4%B1ca_Mosque.jpg?width=900',
+                desc: '1559 yılında Mimar Sinan tarafından Gazi İskender Paşa adına inşa edilen, Kanlıca iskelesinin hemen karşısındaki ahşap çatılı tarihi eser.',
+                tip: 'Kanlıca yoğurdu molasından önce Mimar Sinan’ın bu sade eserini ziyaret edin.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 54,
+                name: 'Akbaba Sultan Türbesi ve Camii',
+                district: 'Beykoz',
+                neighborhood: 'Akbaba Köyü',
+                category: 'Cami & Türbe',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_village_nature.jpg?width=900',
+                desc: 'İstanbul’un fethine katılan Akbaba Mehmed Efendi’nin türbesi, asırlık çınarları ve taş köy dokusuyla ünlü tarihi yerleşim.',
+                tip: 'Akbaba deresi boyunca uzanan köy kahvelerinde sakin bir mola verin.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 55,
+                name: 'Tarihi Beykoz Paşabahçe Hamamı',
+                district: 'Beykoz',
+                neighborhood: 'Paşabahçe',
+                category: 'Tarihi Hamam',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pa%C5%9Fabah%C3%A7e_Beykoz.jpg?width=900',
+                desc: 'Paşabahçe sahil yerleşiminin köklü geçmişini yansıtan, kubbeli taş mimarisiyle semtin geleneksel hamam kültürünü yaşatan yapı.',
+                tip: 'Paşabahçe sahil yürüyüşü ve Beykoz Korusu rotasıyla birlikte planlayabilirsiniz.',
+                tags: ['Tarihi Mekan']
+            },
+            {
+                id: 56,
+                name: 'Anadolu Hisarı Tarihi Hamamı',
+                district: 'Beykoz',
+                neighborhood: 'Anadolu Hisarı',
+                category: 'Tarihi Hamam',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadolu_Hisar%C4%B1_houses.jpg?width=900',
+                desc: 'Anadolu Hisarı surlarının hemen yakınında yer alan, yüzyıllardır hisar mahallesi sakinlerine hizmet veren tarihi Osmanlı hamamı.',
+                tip: 'Hisar içi ahşap evler ve Göksu Deresi gezisiyle aynı rotada yer alır.',
+                tags: ['Tarihi Mekan']
+            },
+            {
+                id: 57,
+                name: 'Anadolu Kavağı Balıkçıları & Sahil Kahveleri',
+                district: 'Beykoz',
+                neighborhood: 'Anadolu Kavağı',
+                category: 'Kafe & Restoran',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Anadolu_Kava%C4%9F%C4%B1.jpg?width=900',
+                desc: 'Şehir Hatları Boğaz hattının son iskelesi olan Anadolu Kavağı’nda, deniz kıyısındaki balık restoranları ve nostaljik sahil kahveleri.',
+                tip: 'Yoros Kalesi inişinde sahildeki masalarda midye tava ve mevsim balığı tadın.',
+                tags: ['Boğaz Manzaralı']
+            },
+            {
+                id: 58,
+                name: 'Çubuklu Siloları Kültür & Sanat Kompleksi',
+                district: 'Beykoz',
+                neighborhood: 'Çubuklu Sahil',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87ubuklu_Beykoz.jpg?width=900',
+                desc: '1930’lardan kalma tarihi yakıt silolarının restore edilmesiyle dijital sanat müzesi, kütüphane ve sahne alanına dönüştürülen kültür merkezi.',
+                tip: 'Çubuklu–İstinye arabalı vapur iskelesinin hemen yanındaki sahil promenadında yürüyün.',
+                tags: ['Boğaz Manzaralı', 'Ücretsiz Giriş']
+            },
+            {
+                id: 59,
+                name: 'Kaymakdonduran Mesire Alanı',
+                district: 'Beykoz',
+                neighborhood: 'Ortaçeşme / Beykoz',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Belgrad_or_Beykoz_forest.jpg?width=900',
+                desc: 'Buz gibi kaynak suyuyla adını tarihe yazdıran, kestane ve gürgen ağaçlarıyla çevrili serin orman dinlenme alanı.',
+                tip: 'Sıcak yaz günlerinde Beykoz ormanlarının en serin yürüyüş duraklarından biridir.',
+                tags: ['Ücretsiz Giriş']
+            },
+            {
+                id: 60,
+                name: 'Karakulak Suyu Tarihi Çeşmesi',
+                district: 'Beykoz',
+                neighborhood: 'Tokatköy / Beykoz',
+                category: 'Müze & Kültür',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ottoman_fountain_Istanbul.jpg?width=900',
+                desc: 'Osmanlı saray mutfağına özel olarak taşınan şifalı kaynak suyu ve 18. yüzyıldan kalma kitabeli tarihi çeşme yapısı.',
+                tip: 'Tokatköy orman sınırındaki tarihi taş çeşmenin kitabesini yakından inceleyin.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 61,
+                name: 'Elmalı Bendi Tabiat Parkı',
+                district: 'Beykoz',
+                neighborhood: 'Elmalı / Beykoz',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Elmal%C4%B1_Dam_Istanbul.jpg?width=900',
+                desc: '1893 ve 1955 tarihli iki tarihi baraj gölünü çevreleyen, göl manzaralı yürüyüş yolları ve zengin bitki örtüsüyle öne çıkan doğa parkı.',
+                tip: 'Göl kıyısındaki ahşap köprü ve seyir noktalarında sabah yürüyüşü yapın.',
+                tags: ['Tarihi Mekan', 'Ücretsiz Giriş']
+            },
+            {
+                id: 62,
+                name: 'Göztepe Tabiat Parkı',
+                district: 'Beykoz',
+                neighborhood: 'Göztepe / Kavacık',
+                category: 'Park, Koru & Doğa',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beykoz_forest_trail.jpg?width=900',
+                desc: 'Anadolu Hisarı ve Kavacık sırtları arasında yer alan, doğa yürüyüşü parkurları ve orman içi dinlenme alanlarıyla sakin bir kaçış noktası.',
+                tip: 'Otağtepe Fatih Korusu ziyaretiyle birlikte doğa rotanıza ekleyebilirsiniz.',
+                tags: ['Ücretsiz Giriş']
+            }
+        ];
+
+        // =========================================================================
+        // 5. UYGULAMA DURUM DEĞİŞKENLERİ (STATE) & YOĞUN SEMT HARİTASI
         // =========================================================================
         let selectedDistrict = 'Tümü';
+        let selectedNeighborhood = 'Tümü';
         let selectedCategory = 'Tümü';
         let activeTags = [];
         let activeSketchLandmarkIdx = 0;
         let savedRouteIds = JSON.parse(localStorage.getItem('gezikiyatrist_route_ids') || '[]');
+
+        const popularNeighborhoodCatalog = [
+            // Üsküdar Yoğun Semtleri
+            { key: 'Salacak & İskele', label: 'Salacak & İskele', district: 'Üsküdar' },
+            { key: 'Kuzguncuk', label: 'Kuzguncuk', district: 'Üsküdar' },
+            { key: 'Beylerbeyi', label: 'Beylerbeyi & Nakkaştepe', district: 'Üsküdar' },
+            { key: 'Çengelköy', label: 'Çengelköy & Kuleli', district: 'Üsküdar' },
+            { key: 'Çamlıca', label: 'Çamlıca', district: 'Üsküdar' },
+            { key: 'Kandilli & Vaniköy', label: 'Kandilli & Vaniköy', district: 'Üsküdar' },
+            { key: 'Valide-i Atik & Selimiye', label: 'Valide-i Atik & Selimiye', district: 'Üsküdar' },
+            { key: 'Validebağ & Koşuyolu', label: 'Validebağ & Koşuyolu', district: 'Üsküdar' },
+            // Beykoz Yoğun Semtleri
+            { key: 'Anadolu Hisarı & Göksu', label: 'Anadolu Hisarı & Göksu', district: 'Beykoz' },
+            { key: 'Kanlıca', label: 'Kanlıca', district: 'Beykoz' },
+            { key: 'Çubuklu & Paşabahçe', label: 'Çubuklu & Paşabahçe', district: 'Beykoz' },
+            { key: 'Beykoz Merkez', label: 'Beykoz Merkez & Yalıköy', district: 'Beykoz' },
+            { key: 'Anadolu Kavağı', label: 'Anadolu Kavağı', district: 'Beykoz' },
+            { key: 'Polonezköy & Doğa', label: 'Polonezköy & Doğa Köyleri', district: 'Beykoz' },
+            { key: 'Riva, Poyrazköy & Fener', label: 'Riva, Poyrazköy & Fener', district: 'Beykoz' }
+        ];
+
+        function getVenueNeighborhoodGroup(v) {
+            const n = (v.neighborhood || '').toLocaleLowerCase('tr-TR');
+            if (v.district === 'Üsküdar') {
+                if (n.includes('kuzguncuk')) return 'Kuzguncuk';
+                if (n.includes('beylerbeyi') || n.includes('nakkaştepe')) return 'Beylerbeyi';
+                if (n.includes('çengelköy') || n.includes('kuleli')) return 'Çengelköy';
+                if (n.includes('çamlıca')) return 'Çamlıca';
+                if (n.includes('kandilli') || n.includes('vaniköy')) return 'Kandilli & Vaniköy';
+                if (n.includes('validebağ') || n.includes('altunizade') || n.includes('koşuyolu')) return 'Validebağ & Koşuyolu';
+                if (n.includes('valide-i atik') || n.includes('toptaşı') || n.includes('bağlarbaşı') || n.includes('selimiye') || n.includes('ahmediye') || n.includes('karacaahmet')) return 'Valide-i Atik & Selimiye';
+                return 'Salacak & İskele';
+            } else {
+                if (n.includes('anadolu hisarı') || n.includes('göksu') || n.includes('kavacık') || n.includes('göztepe')) return 'Anadolu Hisarı & Göksu';
+                if (n.includes('kanlıca')) return 'Kanlıca';
+                if (n.includes('çubuklu') || n.includes('paşabahçe')) return 'Çubuklu & Paşabahçe';
+                if (n.includes('anadolu kavağı')) return 'Anadolu Kavağı';
+                if (n.includes('polonezköy') || n.includes('akbaba') || n.includes('ortaçeşme') || n.includes('tokatköy') || n.includes('elmalı')) return 'Polonezköy & Doğa';
+                if (n.includes('riva') || n.includes('poyrazköy') || n.includes('anadolu feneri')) return 'Riva, Poyrazköy & Fener';
+                return 'Beykoz Merkez';
+            }
+        }
 
         const defaultKvkkText = `
             <p><strong>1. Veri Sorumlusu:</strong> 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca kişisel verileriniz, <strong>gezikiyatrist.com</strong> ("Platform") tarafından yalnızca kişisel kültür rotalarınızı tarayıcınızda saklama ve iletişim taleplerinizi yanıtlama amacıyla işlenmektedir.</p>
@@ -1949,6 +1974,88 @@
         // =========================================================================
         // 7. MEKAN KARTLARINI RENDER ETME VE FİLTRELEME
         // =========================================================================
+        function renderNeighborhoodPills() {
+            const container = document.getElementById('neighborhoodFiltersContainer');
+            const regionBadge = document.getElementById('activeRegionBadge');
+            if (!container) return;
+
+            const availableNeighborhoods = selectedDistrict === 'Tümü'
+                ? popularNeighborhoodCatalog
+                : popularNeighborhoodCatalog.filter(item => item.district === selectedDistrict);
+
+            if (regionBadge) {
+                if (selectedNeighborhood !== 'Tümü') {
+                    const found = popularNeighborhoodCatalog.find(item => item.key === selectedNeighborhood);
+                    regionBadge.textContent = found ? `${found.district} • ${found.label}` : selectedNeighborhood;
+                } else if (selectedDistrict === 'Üsküdar') {
+                    regionBadge.textContent = 'Üsküdar Genel (8 Yoğun Semt Bölgesi • 33 Durak)';
+                } else if (selectedDistrict === 'Beykoz') {
+                    regionBadge.textContent = 'Beykoz Genel (7 Yoğun Semt Bölgesi • 29 Durak)';
+                } else {
+                    regionBadge.textContent = 'Tüm Boğaz Hattı (Üsküdar & Beykoz • 62 Durak)';
+                }
+            }
+
+            const allBtnActive = selectedNeighborhood === 'Tümü';
+            const allLabel = selectedDistrict === 'Tümü' ? 'Tüm Semtler' : `${selectedDistrict} Tümü`;
+            let html = `
+                <button type="button" onclick="setNeighborhood('Tümü')" class="px-3 py-1.5 rounded-full text-xs font-bold transition-all ${allBtnActive ? 'bg-bosphorus text-gold shadow-sm' : 'bg-white border border-stone text-bosphorus hover:border-gold'}">
+                    ${allLabel}
+                </button>
+            `;
+
+            html += availableNeighborhoods.map(item => {
+                const count = venuesData.filter(v => getVenueNeighborhoodGroup(v) === item.key).length;
+                const isActive = selectedNeighborhood === item.key;
+                const districtDot = selectedDistrict === 'Tümü'
+                    ? `<span class="w-1.5 h-1.5 rounded-full ${item.district === 'Beykoz' ? 'bg-iznik' : 'bg-gold'}"></span>`
+                    : '';
+
+                return `
+                    <button type="button" onclick="setNeighborhood('${item.key}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${isActive ? 'bg-iznik text-white shadow-sm' : 'bg-white border border-stone text-bosphorus hover:border-gold'}">
+                        ${districtDot}
+                        <span>${item.label}</span>
+                        <span class="text-[10px] opacity-75">(${count})</span>
+                    </button>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        function updateCategoryCounts() {
+            const container = document.getElementById('categoryFiltersContainer');
+            if (!container) return;
+
+            const categories = [
+                { key: 'Tümü', label: 'Tüm Kategoriler' },
+                { key: 'Saray, Kasır & Kale', label: '🏰 Saray, Kasır & Kale' },
+                { key: 'Tarihi Hamam', label: '♨️ Tarihi Hamam' },
+                { key: 'Cami & Türbe', label: '🕌 Cami & Türbe' },
+                { key: 'Kafe & Restoran', label: '☕ Kafe & Restoran' },
+                { key: 'Müze & Kültür', label: '🏛️ Müze & Kültür' },
+                { key: 'Park, Koru & Doğa', label: '🌲 Park, Koru & Doğa' }
+            ];
+
+            const baseScope = venuesData.filter(v => {
+                const matchDistrict = selectedDistrict === 'Tümü' || v.district === selectedDistrict;
+                const matchNeighborhood = selectedNeighborhood === 'Tümü' || getVenueNeighborhoodGroup(v) === selectedNeighborhood;
+                return matchDistrict && matchNeighborhood;
+            });
+
+            container.innerHTML = categories.map(cat => {
+                const count = cat.key === 'Tümü'
+                    ? baseScope.length
+                    : baseScope.filter(v => v.category === cat.key).length;
+                const isSelected = selectedCategory === cat.key;
+                return `
+                    <button type="button" onclick="setCategory('${cat.key}')" data-category="${cat.key}" class="category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${isSelected ? 'bg-gold text-bosphorus shadow-sm' : 'bg-cream text-bosphorus hover:bg-stone/60'}">
+                        ${cat.label} <span class="opacity-75">(${count})</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
         function renderVenues() {
             const grid = document.getElementById('venuesGrid');
             const emptyState = document.getElementById('emptyState');
@@ -1959,14 +2066,16 @@
 
             const filtered = venuesData.filter(v => {
                 const matchDistrict = selectedDistrict === 'Tümü' || v.district === selectedDistrict;
+                const matchNeighborhood = selectedNeighborhood === 'Tümü' || getVenueNeighborhoodGroup(v) === selectedNeighborhood;
                 const matchCategory = selectedCategory === 'Tümü' || v.category === selectedCategory;
                 const matchTags = activeTags.every(tag => v.tags.includes(tag));
                 const matchQuery = !query ||
                     v.name.toLocaleLowerCase('tr-TR').includes(query) ||
                     v.neighborhood.toLocaleLowerCase('tr-TR').includes(query) ||
+                    getVenueNeighborhoodGroup(v).toLocaleLowerCase('tr-TR').includes(query) ||
                     v.category.toLocaleLowerCase('tr-TR').includes(query) ||
                     v.desc.toLocaleLowerCase('tr-TR').includes(query);
-                return matchDistrict && matchCategory && matchTags && matchQuery;
+                return matchDistrict && matchNeighborhood && matchCategory && matchTags && matchQuery;
             });
 
             if (countLabel) {
@@ -2031,24 +2140,36 @@
 
         function setDistrict(district) {
             selectedDistrict = district;
+            selectedNeighborhood = 'Tümü';
             document.querySelectorAll('.district-btn').forEach(btn => {
                 const isSelected = btn.dataset.district === district;
                 btn.className = isSelected
                     ? 'district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-bosphorus text-white'
                     : 'district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60';
             });
+            renderNeighborhoodPills();
+            updateCategoryCounts();
             renderVenues();
             updateDynamicPencilBackground();
         }
 
+        function setNeighborhood(neighborhoodKey) {
+            selectedNeighborhood = neighborhoodKey;
+            if (neighborhoodKey !== 'Tümü') {
+                const found = popularNeighborhoodCatalog.find(item => item.key === neighborhoodKey);
+                if (found && selectedDistrict !== 'Tümü' && selectedDistrict !== found.district) {
+                    selectedDistrict = found.district;
+                }
+            }
+            renderNeighborhoodPills();
+            updateCategoryCounts();
+            renderVenues();
+            updateDynamicPencilBackground(neighborhoodKey !== 'Tümü' ? neighborhoodKey : '');
+        }
+
         function setCategory(category) {
             selectedCategory = category;
-            document.querySelectorAll('.category-btn').forEach(btn => {
-                const isSelected = btn.dataset.category === category;
-                btn.className = isSelected
-                    ? 'category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-gold text-bosphorus'
-                    : 'category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60';
-            });
+            updateCategoryCounts();
             renderVenues();
             updateDynamicPencilBackground();
         }
@@ -2087,6 +2208,7 @@
                 btn.className = 'tag-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-stone bg-cream text-bosphorus hover:bg-stone/50 transition-all';
             });
             selectedDistrict = 'Tümü';
+            selectedNeighborhood = 'Tümü';
             selectedCategory = 'Tümü';
             document.querySelectorAll('.district-btn').forEach(btn => {
                 const isSelected = btn.dataset.district === 'Tümü';
@@ -2094,12 +2216,8 @@
                     ? 'district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-bosphorus text-white'
                     : 'district-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60';
             });
-            document.querySelectorAll('.category-btn').forEach(btn => {
-                const isSelected = btn.dataset.category === 'Tümü';
-                btn.className = isSelected
-                    ? 'category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-gold text-bosphorus'
-                    : 'category-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-cream text-bosphorus hover:bg-stone/60';
-            });
+            renderNeighborhoodPills();
+            updateCategoryCounts();
             renderVenues();
             updateDynamicPencilBackground();
         }
@@ -2398,15 +2516,16 @@
         };
 
         function resolvePencilTemplateKey(overrideLandmarkTitle = '') {
-            const query = (overrideLandmarkTitle || document.getElementById('searchInput')?.value || '').trim().toLocaleLowerCase('tr-TR');
+            const neighborhoodCue = selectedNeighborhood !== 'Tümü' ? selectedNeighborhood : '';
+            const query = (overrideLandmarkTitle || neighborhoodCue || document.getElementById('searchInput')?.value || '').trim().toLocaleLowerCase('tr-TR');
 
             if (query) {
                 if (query.includes('hamam') || query.includes('çinili') || query.includes('şifa')) return 'hamam';
-                if (query.includes('cami') || query.includes('türbe') || query.includes('yuşa') || query.includes('mihrimah') || query.includes('şemsi')) return 'mosque';
-                if (query.includes('kafe') || query.includes('nevmekân') || query.includes('yoğurt') || query.includes('çınar') || query.includes('restoran') || query.includes('kanlıca')) return 'cafe';
-                if (query.includes('müze') || query.includes('kundura') || query.includes('uçurtma') || query.includes('billur')) return 'museum';
-                if (query.includes('koru') || query.includes('park') || query.includes('polonez') || query.includes('otağtepe') || query.includes('mihrabat') || query.includes('göksu')) return 'nature';
-                if (query.includes('saray') || query.includes('kasır') || query.includes('kale') || query.includes('hisar') || query.includes('kız kulesi') || query.includes('yoros')) return 'palace';
+                if (query.includes('cami') || query.includes('türbe') || query.includes('yuşa') || query.includes('mihrimah') || query.includes('şemsi') || query.includes('çamlıca') || query.includes('selimiye')) return 'mosque';
+                if (query.includes('kafe') || query.includes('nevmekân') || query.includes('yoğurt') || query.includes('çınar') || query.includes('restoran') || query.includes('kanlıca') || query.includes('çengelköy')) return 'cafe';
+                if (query.includes('müze') || query.includes('kundura') || query.includes('uçurtma') || query.includes('billur') || query.includes('kuzguncuk')) return 'museum';
+                if (query.includes('koru') || query.includes('park') || query.includes('polonez') || query.includes('otağtepe') || query.includes('mihrabat') || query.includes('göksu') || query.includes('validebağ')) return 'nature';
+                if (query.includes('saray') || query.includes('kasır') || query.includes('kale') || query.includes('hisar') || query.includes('kız kulesi') || query.includes('yoros') || query.includes('beylerbeyi') || query.includes('riva')) return 'palace';
             }
 
             if (selectedCategory === 'Tarihi Hamam') return 'hamam';
@@ -2628,8 +2747,16 @@
         }
 
         function openWhatsAppChannel() {
+            const textToCopy = '@gezikiyatrist';
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText('@gezikiyatrist').catch(() => {});
+                navigator.clipboard.writeText(textToCopy).catch(() => {});
+            } else {
+                const tempInput = document.createElement('input');
+                tempInput.value = textToCopy;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(tempInput);
             }
             showToast('WhatsApp kullanıcı adı kopyalandı: @gezikiyatrist');
         }
@@ -2654,7 +2781,6 @@
             if (e.key === 'Escape') {
                 closeDetailModal();
                 closeRouteModal();
-                closeAuthModal();
                 closeKvkkModal();
             }
         });
@@ -2662,6 +2788,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             updateAllFollowerDisplays();
             updateRouteBadge();
+            renderNeighborhoodPills();
+            updateCategoryCounts();
             renderVenues();
             updateDynamicPencilBackground();
             renderFeaturedReels();
